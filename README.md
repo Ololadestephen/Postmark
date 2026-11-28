@@ -29,7 +29,7 @@ Every bounty points at a GitHub issue or PR on chain. An issue can also carry a 
 | Code (no task block) | A merged PR by the claimant that says `Fixes #N` (or Closes/Resolves) | The verifier bots | Live |
 | `onchain-call` | A successful transaction from the claimant's address to a given contract, optionally a given function, after the claim and before the deadline | The verifier bots, from diana chain data | Live ([bounty #4](https://usepostmark.vercel.app/bounty/4)) |
 | `onchain-deploy` | A direct contract creation from the claimant's address, optionally with a given runtime codehash | The verifier bots, from diana chain data | Live |
-| `testing`, `url` | A `postmark-submission v1 url=…` comment, with the report below it for testing | Human verifiers (the bots abstain); at least two of the three must be people | Built, off by default (`VITE_HUMAN_TASKS=1`) until one is paid on production |
+| `testing`, `url` | A `postmark-submission v1 url=…` comment, with the report below it for testing | Human verifiers (the bots abstain); at least two of the three must be people | Built, off by default (`VITE_HUMAN_TASKS=1`) until one is paid on production; first one is [bounty #5](https://usepostmark.vercel.app/bounty/5) |
 
 For task bounties the claim line carries a hash of the brief (`brief=0x…`). If the funder edits or removes the block after the claim, the bots abstain and the page says so. The claimant posts `postmark-proof v1 tx=0x…` for on-chain tasks; the claimed bounty page checks the transaction and builds that line.
 
@@ -122,14 +122,19 @@ the list of valid roles.
 
 Real GitHub issues in [Ololadestephen/postmark](https://github.com/Ololadestephen/postmark), funded on the production escrow
 (`0x13De819fE37133d19287aAFE1991a921F84b9F45`) with test QOR, no monetary value. Verifiers: the Postmark bot, the funder's
-own bot and the maintainer as a human tie-breaker. Every verdict below was signed and relayed by the bots on their own schedule.
+own bot and the maintainer as a human tie-breaker for #1–#4. Every verdict on #1–#3 was signed and relayed by the bots on their own schedule. #5 is
+judged by two outside human verifiers plus the public bot, which abstains on testing bounties, so its payout needs both humans.
+
+A claim is only accepted while at least the claim timeout remains before the deadline, so #4 (2-day timeout) stopped taking claims
+on 27 Nov 12:00 UTC.
 
 | Bounty | Work | Reward | Create | Claim | Verdict (PAY) | Finalize | State |
 |---|---|---|---|---|---|---|---|
 | #1 | [issue #1](https://github.com/Ololadestephen/postmark/issues/1) · [PR #7](https://github.com/Ololadestephen/Postmark/pull/7) | 0.05 | [`0x6e0a0548…4148`](https://dashboard.qorechain.io/explorer/tx/0x6e0a0548ab1eb584db1df015bb65338d2bac2a3c7c4b539bd987ef05b1514148) | [`0x1b250117…8c59`](https://dashboard.qorechain.io/explorer/tx/0x1b2501170991297e9e09926524ec8d86a64c8fe14a53be9b803e000f47e08c59) | [`0x4204c3d9…adaf`](https://dashboard.qorechain.io/explorer/tx/0x4204c3d9b2d3dbb9edae70fb42d5b0f0a42b6ef6fc834293a6b1846edaf4adaf) | [`0xc0ecea48…3347`](https://dashboard.qorechain.io/explorer/tx/0xc0ecea48fe5023590f9820884887d65ee05405a3c2cf962281786f5af2de3347) | Paid |
 | #2 | [issue #2](https://github.com/Ololadestephen/postmark/issues/2) | 0.05 | [`0xf465ab3d…bf2a`](https://dashboard.qorechain.io/explorer/tx/0xf465ab3d0802f1c1287b02f3d8fc4e6bb1f034ce4a55797d21ea2ac36899bf2a) | [`0xa0b7243a…0a7c`](https://dashboard.qorechain.io/explorer/tx/0xa0b7243a70d1d69edf85bc204e6c549e256fade0465fbb366b271c75b48d0a7c) | [`0xb0dd5576…cc83`](https://dashboard.qorechain.io/explorer/tx/0xb0dd5576d2abf313f008a2a73d6420e510e4731941466e59bb248e6999f7cc83) | [`0xc16f2c36…86b4`](https://dashboard.qorechain.io/explorer/tx/0xc16f2c366e202e19d97d29c033522c23eb5f26b69b047a3b8c5a9127fa9d86b4) | Paid in error, see below |
 | #3 | [issue #8](https://github.com/Ololadestephen/postmark/issues/8) · [PR #9](https://github.com/Ololadestephen/Postmark/pull/9) | 10 | [`0x6dcc70c2…b4b4`](https://dashboard.qorechain.io/explorer/tx/0x6dcc70c20de48b092c7a3faf39ff4eb2601780a5e19ee16f51255ff43e5bb4b4) | [`0x509ece7c…e7a2`](https://dashboard.qorechain.io/explorer/tx/0x509ece7c75739715ab46bb196e1ecc29fa98ba829de4a931039872c8ef71e7a2) | [`0xaacfa1c0…c101`](https://dashboard.qorechain.io/explorer/tx/0xaacfa1c0f5173dd2b42827567a28cabb1fb67f1c82451398272bb47f0a4fc101) | [`0xc1174bb5…98d0`](https://dashboard.qorechain.io/explorer/tx/0xc1174bb5b3f1c735c4f276f7877fd1703c1a7c4cb016bb01e94c4e1d3c3b98d0) | Paid |
-| #4 | [issue #10](https://github.com/Ololadestephen/postmark/issues/10) (`onchain-call`) | 5 | [`0x542c98da…eaf0`](https://dashboard.qorechain.io/explorer/tx/0x542c98dac8092dbb82a49e6c502e07e7e0516c2a03228afc1746248317d5eaf0) | open | | | Open until 29 Nov 12:00 UTC |
+| #4 | [issue #10](https://github.com/Ololadestephen/postmark/issues/10) (`onchain-call`) | 5 | [`0x542c98da…eaf0`](https://dashboard.qorechain.io/explorer/tx/0x542c98dac8092dbb82a49e6c502e07e7e0516c2a03228afc1746248317d5eaf0) | none | | | Unclaimed; refunds after 29 Nov 12:00 UTC |
+| #5 | [issue #11](https://github.com/Ololadestephen/postmark/issues/11) (`testing`) | 3 | [`0x81d4c9b6…d3f8`](https://dashboard.qorechain.io/explorer/tx/0x81d4c9b6eddc5b7acab110f6104cde39469bb10b6256031b1af203ff31fed3f8) | open | | | Open until 28 Nov 23:00 UTC |
 
 **Withdrawal.** The claimant withdrew all three payouts, 10.1 test QOR, in one transaction:
 [`0x961bf677…ea6b`](https://dashboard.qorechain.io/explorer/tx/0x961bf677522f4d636d7f10a21567a703258734a35452bdb529d3e2aff257ea6b).
