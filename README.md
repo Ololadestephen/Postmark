@@ -123,7 +123,7 @@ the list of valid roles.
 Real GitHub issues in [Ololadestephen/postmark](https://github.com/Ololadestephen/postmark), funded on the production escrow
 (`0x13De819fE37133d19287aAFE1991a921F84b9F45`) with test QOR, no monetary value. Verifiers: the Postmark bot, the funder's
 own bot and the maintainer as a human tie-breaker for #1–#4. Every verdict on #1–#3 was signed and relayed by the bots on their own schedule. #5 is
-judged by two outside human verifiers plus the public bot, which abstains on testing bounties, so its payout needs both humans.
+judged by two human verifiers who are not the maintainer, plus the public bot, which abstains on testing bounties, so its payout needs both humans.
 
 A claim is only accepted while at least the claim timeout remains before the deadline, so #4 (2-day timeout) stopped taking claims
 on 27 Nov 12:00 UTC.
