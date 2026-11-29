@@ -14,12 +14,10 @@ const m = vi.hoisted(() => ({
   taskPending: false, taskError: null as string | null, taskRefetch: vi.fn(),
 }));
 
-vi.mock("wagmi", () => ({ useAccount: () => ({ address: m.address, isConnected: !!m.address }) }));
+vi.mock("wagmi", async () => (await import("../mocks")).wagmiModule(() => m.address));
 vi.mock("../../src/wallet/WalletRoot", async () => (await import("../mocks")).walletRootModule);
-vi.mock("../../src/hooks/useTxAction", () => ({
-  useTxAction: () => ({ state: { phase: "idle" }, run: m.run, busy: false }),
-}));
-vi.mock("../../src/components/Toasts", () => ({ useToast: () => m.toast }));
+vi.mock("../../src/hooks/useTxAction", async () => (await import("../mocks")).idleTxActionModule(m.run));
+vi.mock("../../src/components/Toasts", async () => (await import("../mocks")).toastsModule(m.toast));
 vi.mock("../../src/wallet/Readiness", () => ({ ReadinessChecklist: () => null }));
 vi.mock("../../src/wallet/qorex", () => ({ useQorex: () => ({ canSignArbitrary: false, qorAddress: null, native: null }) }));
 vi.mock("../../src/hooks/queries", () => ({

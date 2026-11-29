@@ -14,7 +14,7 @@ vi.mock("../../src/hooks/queries", () => ({
   useSelfListed: () => m.listed,
   usePqcStatus: (a: string) => ({ data: m.live[a] === undefined ? undefined : { live: m.live[a] } }),
 }));
-vi.mock("../../src/components/Toasts", () => ({ useToast: () => m.toast }));
+vi.mock("../../src/components/Toasts", async () => (await import("../mocks")).toastsModule(m.toast));
 
 import {
   VerifierPicker, toggleVerifier, pickForMe, inviteMessage, MAX_VERIFIERS,

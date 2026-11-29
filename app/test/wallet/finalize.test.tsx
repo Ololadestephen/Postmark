@@ -2,13 +2,9 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 
 vi.mock("../../src/wallet/WalletRoot", async () => (await import("../mocks")).walletRootModule);
-vi.mock("wagmi", () => ({
-  useAccount: () => ({ isConnected: true, address: "0x478F2A08a81be7CEa42bd34BD6900593fA56c4B6" }),
-}));
-vi.mock("../../src/hooks/useTxAction", () => ({
-  useTxAction: () => ({ state: { phase: "idle" }, run: vi.fn() }),
-}));
-vi.mock("../../src/components/Toasts", () => ({ useToast: () => vi.fn() }));
+vi.mock("wagmi", async () => (await import("../mocks")).wagmiModule(() => "0x478F2A08a81be7CEa42bd34BD6900593fA56c4B6"));
+vi.mock("../../src/hooks/useTxAction", async () => (await import("../mocks")).idleTxActionModule(vi.fn()));
+vi.mock("../../src/components/Toasts", async () => (await import("../mocks")).toastsModule(vi.fn()));
 
 import TxActions from "../../src/wallet/TxActions";
 import DisputePanel from "../../src/wallet/DisputePanel";

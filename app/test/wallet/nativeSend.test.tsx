@@ -9,7 +9,7 @@ const m = vi.hoisted(() => ({
   network: "testnet" as "testnet" | "mainnet",
   linked: true,
 }));
-vi.mock("../../src/components/Toasts", () => ({ useToast: () => m.toast }));
+vi.mock("../../src/components/Toasts", async () => (await import("../mocks")).toastsModule(m.toast));
 vi.mock("../../src/wallet/qorex", () => ({
   useQorex: () => ({
     native: { capabilities: ["listAccounts", "signAndBroadcast"], signAndBroadcast: m.signAndBroadcast },

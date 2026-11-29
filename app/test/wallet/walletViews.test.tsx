@@ -14,9 +14,7 @@ const m = vi.hoisted(() => ({
   navigate: vi.fn(),
 }));
 
-vi.mock("wagmi", () => ({
-  useAccount: () => ({ address: m.address, isConnected: !!m.address }),
-}));
+vi.mock("wagmi", async () => (await import("../mocks")).wagmiModule(() => m.address));
 vi.mock("react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof import("react-router")>()), useNavigate: () => m.navigate,
 }));
@@ -24,7 +22,7 @@ vi.mock("../../src/wallet/WalletRoot", async () => (await import("../mocks")).wa
 vi.mock("../../src/hooks/useTxAction", () => ({
   useTxAction: () => ({ state: m.txState, run: m.run, busy: m.busy }),
 }));
-vi.mock("../../src/components/Toasts", () => ({ useToast: () => m.toast }));
+vi.mock("../../src/components/Toasts", async () => (await import("../mocks")).toastsModule(m.toast));
 vi.mock("../../src/chain/client", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../../src/chain/client")>()),
   creditOf: vi.fn(async () => m.credits),

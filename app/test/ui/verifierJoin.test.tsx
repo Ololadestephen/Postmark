@@ -14,7 +14,7 @@ vi.mock("../../src/wallet/qorex", () => ({
   useQorex: () => ({ ...m.state, eip1193: null, accounts: [], evmCanSend: false, canSignArbitrary: true, connectAccount: m.connectAccount }),
 }));
 vi.mock("../../src/wallet/pqSigner", () => ({ signVerifierListing: m.sign }));
-vi.mock("../../src/components/Toasts", () => ({ useToast: () => m.toast }));
+vi.mock("../../src/components/Toasts", async () => (await import("../mocks")).toastsModule(m.toast));
 vi.mock("../../src/hooks/queries", () => ({
   usePqcStatus: () => ({ data: { live: m.live }, isPending: false }),
   fetchSelfListed: vi.fn(),

@@ -2,12 +2,10 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { CLAIMANT, META, makeBounty } from "../fixtures";
 
-vi.mock("wagmi", () => ({ useAccount: () => ({ address: CLAIMANT, isConnected: true }) }));
+vi.mock("wagmi", async () => (await import("../mocks")).wagmiModule(() => CLAIMANT));
 vi.mock("../../src/wallet/WalletRoot", async () => (await import("../mocks")).walletRootModule);
-vi.mock("../../src/hooks/useTxAction", () => ({
-  useTxAction: () => ({ state: { phase: "idle" }, run: vi.fn(), busy: false }),
-}));
-vi.mock("../../src/components/Toasts", () => ({ useToast: () => vi.fn() }));
+vi.mock("../../src/hooks/useTxAction", async () => (await import("../mocks")).idleTxActionModule(vi.fn()));
+vi.mock("../../src/components/Toasts", async () => (await import("../mocks")).toastsModule(vi.fn()));
 
 import { PendingVerdict } from "../../src/pages/bounty/VerdictBanners";
 

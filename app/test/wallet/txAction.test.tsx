@@ -23,7 +23,7 @@ vi.mock("../../src/chain/client", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../../src/chain/client")>()),
   httpClient: { estimateContractGas: m.estimate, simulateContract: m.simulate, waitForTransactionReceipt: m.receipt },
 }));
-vi.mock("../../src/components/Toasts", () => ({ useToast: () => m.toast }));
+vi.mock("../../src/components/Toasts", async () => (await import("../mocks")).toastsModule(m.toast));
 vi.mock("../../src/chain/pqc", () => ({ pqcKeyStatus: async () => ({ live: m.pqcLive }) }));
 vi.mock("../../src/chain/window", () => ({ fetchEvmWindow: async () => m.window }));
 vi.mock("../../src/chain/preflight", () => ({ preflightTx: (...a: unknown[]) => m.preflight(...a) }));

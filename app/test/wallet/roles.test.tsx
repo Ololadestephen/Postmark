@@ -14,8 +14,8 @@ vi.mock("../../src/chain/client", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   creditOf: vi.fn(async () => m.credits),
 }));
-vi.mock("wagmi", () => ({ useAccount: () => ({ address: m.address, isConnected: !!m.address }) }));
-vi.mock("../../src/wallet/WalletRoot", () => ({ default: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
+vi.mock("wagmi", async () => (await import("../mocks")).wagmiModule(() => m.address));
+vi.mock("../../src/wallet/WalletRoot", async () => (await import("../mocks")).walletRootModule);
 vi.mock("../../src/wallet/DisputePanel", () => ({ default: () => <p>dispute panel</p> }));
 
 import { bountyRole } from "../../src/wallet/role";

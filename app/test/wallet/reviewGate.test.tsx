@@ -4,8 +4,8 @@ import { MemoryRouter } from "react-router";
 import { CLAIMANT, FUNDER, META, VERIFIERS, makeBounty } from "../fixtures";
 
 const m = vi.hoisted(() => ({ address: undefined as string | undefined }));
-vi.mock("wagmi", () => ({ useAccount: () => ({ address: m.address, isConnected: !!m.address }) }));
-vi.mock("../../src/wallet/WalletRoot", () => ({ default: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
+vi.mock("wagmi", async () => (await import("../mocks")).wagmiModule(() => m.address));
+vi.mock("../../src/wallet/WalletRoot", async () => (await import("../mocks")).walletRootModule);
 vi.mock("../../src/wallet/review/useIdentityCheck", () => ({ useIdentityCheck: () => ({ status: "idle", error: null, identity: null, disputeComment: null, scan: vi.fn() }) }));
 vi.mock("../../src/wallet/review/usePrCheck", () => ({ usePrCheck: () => ({ prCheck: null }) }));
 vi.mock("../../src/wallet/review/useVerdictBuilder", () => ({ useVerdictBuilder: () => ({ built: null }) }));
@@ -20,7 +20,7 @@ vi.mock("../../src/hooks/queries", () => ({
   useIndex: () => ({ data: undefined }),
   useBounties: () => ({ data: [] }),
 }));
-vi.mock("../../src/hooks/useTxAction", () => ({ useTxAction: () => ({ run: vi.fn(), state: { phase: "idle" } }) }));
+vi.mock("../../src/hooks/useTxAction", async () => (await import("../mocks")).idleTxActionModule(vi.fn()));
 vi.mock("../../src/wallet/qorex", () => ({ useQorex: () => ({ canSignArbitrary: false, qorAddress: null }) }));
 
 import ReviewPanel from "../../src/wallet/ReviewPanel";
