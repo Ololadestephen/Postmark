@@ -11,6 +11,8 @@ Repository: [github.com/Ololadestephen/Postmark](https://github.com/Ololadesteph
 
 **Live demo:** [usepostmark.vercel.app](https://usepostmark.vercel.app) (diana testnet; test QOR has no monetary value)
 
+**Video (2:57):** [youtu.be/KT9O8-CotKE](https://youtu.be/KT9O8-CotKE)
+
 ## How it works
 
 1. **Fund** — a funder locks test QOR on a GitHub issue or PR, naming three verifier accounts and a claim deadline.
