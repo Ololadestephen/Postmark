@@ -12,16 +12,16 @@ import { ItemPreview, VerifierInput } from "./createParts";
 import { TaskPicker, taskGate as taskGateFor, humanTaskVerifierError, type PickerType } from "./createTask";
 import { VerifierPicker } from "./VerifierPicker";
 import { ReadinessChecklist } from "./Readiness";
-import { validateForm, verifierFieldError } from "../formats/createForm";
+import { MAX_CLAIM_TIMEOUT_SEC, MIN_CLAIM_TIMEOUT_SEC, validateForm, verifierFieldError } from "../formats/createForm";
 import { livePqcKey } from "../chain/pqc";
 import { useTxAction } from "../hooks/useTxAction";
 import { useToast } from "../components/Toasts";
 import { TxStatusPanel } from "./TxWidgets";
 import { PageBody, PageHeader } from "../components/Page";
 import { Card, Qor, SectionLabel, StatusChip } from "../components/ui";
-import { SECONDS_PER_DAY, SECONDS_PER_HOUR, nowSec } from "../chain/time";
+import { MS_PER_SECOND, SECONDS_PER_DAY, SECONDS_PER_HOUR, nowSec } from "../chain/time";
 import {
-  AMOUNT_CHIPS, DEADLINE_PRESETS, DEFAULT_AMOUNT, DEFAULT_CLAIM_TIMEOUT_SEC, REWARD_PERCENT, BOND_PERCENT,
+  AMOUNT_CHIPS, DEADLINE_PRESETS, DEFAULT_AMOUNT, DEFAULT_CLAIM_TIMEOUT_SEC, DEFAULT_CUSTOM_TIMEOUT_HOURS, REWARD_PERCENT, BOND_PERCENT,
   clampClaimTimeout, deadlineLocalIn, defaultBond, defaultReward, type DeadlineChoice,
 } from "./createDefaults";
 
@@ -30,6 +30,7 @@ const CLAIM_PRESETS = [
   { label: "24 h", sec: SECONDS_PER_DAY }, { label: "3 d", sec: 3 * SECONDS_PER_DAY },
   { label: "7 d", sec: 7 * SECONDS_PER_DAY },
 ];
+const EXPLORE_REDIRECT_MS = 800;
 
 /** Live-key lookups for the three verifier slots, plus shared-key detection. */
 function useVerifierKeyCheck() {
@@ -83,7 +84,7 @@ function ClaimTimeoutPicker({ preset, onPreset, custom, onCustom }: {
       {preset === "custom" && (
         <label className="mt-2 flex items-center gap-2 font-mono text-xs text-gray">
           <input value={custom} onChange={(e) => onCustom(e.target.value)}
-            className="w-20 rounded border border-ink/10 bg-white px-2 py-1 text-ink" /> hours (1–168)
+            className="w-20 rounded border border-ink/10 bg-white px-2 py-1 text-ink" /> hours ({MIN_CLAIM_TIMEOUT_SEC / SECONDS_PER_HOUR}–{MAX_CLAIM_TIMEOUT_SEC / SECONDS_PER_HOUR})
         </label>
       )}
     </div>
@@ -147,8 +148,8 @@ function CreateForm() {
     return deadlineLocalIn(DEADLINE_PRESETS.find((p) => p.id === deadlineChoice)!.days);
   }, [deadlineChoice, customDeadline]);
   const [timeoutPick, setTimeoutPick] = useState<number | "custom" | null>(null);
-  const [customTimeout, setCustomTimeout] = useState("72");
-  const deadlineSec = Math.floor(new Date(deadlineLocal).getTime() / 1000);
+  const [customTimeout, setCustomTimeout] = useState(String(DEFAULT_CUSTOM_TIMEOUT_HOURS));
+  const deadlineSec = Math.floor(new Date(deadlineLocal).getTime() / MS_PER_SECOND);
   const claimTimeoutSec = timeoutPick === "custom" ? Math.floor(Number(customTimeout) * SECONDS_PER_HOUR)
     : timeoutPick ?? clampClaimTimeout(DEFAULT_CLAIM_TIMEOUT_SEC, deadlineSec, Number(nowSec()));
   const preset = timeoutPick === "custom" ? "custom" : claimTimeoutSec;
@@ -184,7 +185,7 @@ function CreateForm() {
       value: total,
       onConfirmed: () => {
         toast({ kind: "success", title: "Bounty created", text: "Taking you to your bounty…" });
-        setTimeout(() => navigate("/explore"), 800);
+        setTimeout(() => navigate("/explore"), EXPLORE_REDIRECT_MS);
       },
     });
   };

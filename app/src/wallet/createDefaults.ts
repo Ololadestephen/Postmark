@@ -8,6 +8,7 @@ export const MIN_SIDE_AMOUNT = 0.001;
 export const DEFAULT_AMOUNT = "0.5";
 export const AMOUNT_CHIPS = ["0.1", "0.5", "1"] as const;
 export const DEFAULT_CLAIM_TIMEOUT_SEC = 3 * SECONDS_PER_DAY;
+export const DEFAULT_CUSTOM_TIMEOUT_HOURS = 72;
 const CLAIM_BUFFER_SEC = 600;
 
 export const DEADLINE_PRESETS = [
