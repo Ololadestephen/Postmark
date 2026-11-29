@@ -1,4 +1,4 @@
-# Postmark threat model (T4)
+# Postmark threat model (T7)
 
 Scope: `PostmarkEscrow` v1 (native test QOR only) on diana (`qorechain-diana`, EVM chain 9800), its verifier
 operators, the UI and the off-chain GitHub evidence. Payouts are testnet payouts (test QOR,
@@ -20,7 +20,7 @@ what they do not cover.
 
 - **Funder**: trusted only with their own money. Can create, and refund after the deadline if no verdict landed.
 - **Claimant / payee**: there is no payee at creation. A contributor claims with an ML-DSA-87-signed ClaimV1 and becomes the payee for one claim timeout (1 h to 7 d, set by the funder). Trusted for nothing; must keep a live PQ key to be paid and to withdraw gated credit.
-- **Verifiers (3)**: three accounts chosen by the funder; today usually the Postmark bot, the funder's own repo bot and a human tie-breaker, so they are not guaranteed to be operated by independent parties. Any 2 are trusted for the facts. 1 is never enough. The same three also resolve disputes, so a dispute is a second look by the same people, not an independent appeal.
+- **Verifiers (3)**: three accounts chosen by the funder; on production today the Postmark verifier bot (a private-repo GitHub Action), the Postmark public verifier bot (public run logs) and a human tie-breaker, so they are not guaranteed to be operated by independent parties. For human-judged tasks the funder must pick at least two non-bot verifiers (T-13). Any 2 are trusted for the facts. 1 is never enough. The same three also resolve disputes, so a dispute is a second look by the same people, not an independent appeal.
 - **Disputer**: anyone. Puts up the bond; trusted for nothing.
 - **Relayer / UI**: untrusted. It can submit or withhold transactions but never authorises a verdict.
 - **Chain**: trusted for consensus, the PQC registry and precompile correctness, and EVM-window enforcement.
@@ -43,6 +43,7 @@ An attacker who can forge or steal ECDSA keys (a future quantum attacker, or a p
 - 1 verifier: no effect. A quorum needs 2 distinct indices with distinct live keys (D5, D6).
 - 2 verifiers: can attest false facts. The challenge window and dispute are the only check, and the same 2 can also reject a valid dispute. **Accepted risk**, stated in README and the demo. Mitigation is off chain: choose operators who don't share control, publish who runs each verifier, and keep evidence public.
 - **Sybil verifiers** (one person, three accounts): distinct accounts and distinct keys are enforced on chain; human independence is not. Funders choose the verifier set and see who it is.
+- **Honest bot, wrong facts:** a bot is only as good as its check. On production, bounty #2 was paid because the bots counted a GitHub cross-reference (a maintainer comment mentioning the issue) as the work; see T-10 and docs/AUDIT.md.
 - **Verifier = funder:** rejected at creation (D2). **Funder or verifier claiming:** `ClaimantExcluded` (D3). **Claimant key shared with a verifier:** `ClaimantExcluded` (D3). Exclusion is by account and key; the same human with a fresh account and key is not detectable on chain.
 
 ### T-3 Replay and cross-binding
@@ -77,13 +78,15 @@ There is no dispute timeout and no admin override. If two verifiers vanish, disp
 - Compromised Node, npm or FFI code invalidates **local** test results only. `scripts/pqc.mjs` and the mocks are never on chain and never deployed.
 - Relayer censorship: anyone can submit a signed verdict, so verifiers can submit themselves.
 - Evidence availability: an `evidenceHash` proves nothing if the evidence disappears. Verifiers publish evidence where the disputer can fetch it.
+- **GitHub cross-references are not work (seen in production):** GitHub links an issue to any PR that mentions it, and deleting the mentioning comment does not remove the link. The bots once treated such a link as "the claimant's merged PR" and paid bounty #2 (0.05 test QOR, verdict `0xb0dd5576…cc83`). Fix: an issue bounty now pays only a merged PR whose body says `Fixes`, `Closes` or `Resolves` for that exact issue, in both bots and the review tool; a mention can neither pay nor refund. The payout was left standing and recorded in docs/AUDIT.md.
+- **Scheduled-bot latency:** the bots run on GitHub's cron, which can lag by hours. A late verdict still has to land before the deadline and while the claim is live (T-9, T-11), so funders should leave slack between the expected work date and the deadline.
 
 ### T-11 Claim griefing and squatting
 - **Squatting:** any account with a live PQ key can claim an Open bounty and hold it for one timeout. V1 has no claim bond and no Sybil resistance, so a timeout bounds one reservation, not repeated griefing by fresh accounts. Mitigation: the funder picks a short timeout; verifiers refuse PAY to a claimant whose identity evidence doesn't match the merged PR; a REFUND verdict is possible from Claimed.
 - **Racing after expiry:** at exact expiry anyone may claim with a fresh signature for the next round. An honest contributor who misses the timeout loses the reservation. Pending freezes only a claim that was active when a verdict was accepted.
 - **Copied claim signature:** the signature is bound to `msg.sender` and the next round, so a copier cannot use it, and a successful claim cannot be replayed.
 - **Identity:** a claim proves key control, not GitHub ownership. `identityHash` commits to public evidence that verifiers check off chain.
-- **Near the deadline:** a claim needs the whole timeout to fit before the deadline, so a bounty can become unclaimable shortly before it expires. This is by design and shown in the UI.
+- **Near the deadline:** a claim needs the whole timeout to fit before the deadline, so a bounty can become unclaimable shortly before it expires. This is by design and shown in the UI. Seen on production: bounty #4 (2-day timeout, deadline 29 Nov 12:00 UTC) stopped accepting claims on 27 Nov 12:00 UTC and expired unclaimed.
 
 ### T-12 On-chain task bounties
 Issue bounties whose work is a diana transaction (`postmark-task` block in the issue body).
@@ -129,6 +132,7 @@ Issue bounties whose work is judged by people (`testing` / `url` task blocks; th
 - **Timing reuse:** a submission posted before the claim does not count (`createdAt` must be at or
   after the claim time) and one posted after the deadline cannot pay. `initialEvidenceHash` still
   commits to the chosen comment, so two bounties cannot pay the same submission.
+- **Production status:** Testing and URL creation stays behind `VITE_HUMAN_TASKS=1` (off in production). The first production testing bounty (#5, two human verifiers who are not the maintainer plus a bot that abstains) expired unclaimed on 28 Nov, so the gate "one paid testing bounty on production" is not met and these types remain on the roadmap.
 
 ## Out of scope for v1
 GitHub identity proofs, claim bonds, protocol fees and treasury, ERC20 or multi-asset bounties (see SPEC.md Future work), upgrades or admin roles, mainnet deployment.
@@ -149,5 +153,15 @@ GitHub identity proofs, claim bonds, protocol fees and treasury, ERC20 or multi-
 | T-10 off-chain | Not testable locally. Chain-level checks are part of the diana integration run (PLAN.md T8). |
 | T-11 claim griefing | `Claim`: testRenewalAndSecondClaimantRejectedWhileActive, testReplacementAtAndAfterExpiry, testReopenReleasesExpiredClaim, testClaimRoundIncrementsOnlyOnSuccess; `Verdict`: testPayWithExpiredClaimFails, testPayWithoutClaimIsClaimExpired, testPendingFreezesSnapshotPastExpiry, testSubmitRefundFromOpenAndClaimed; `Dispute`: testResolvePayWithoutFrozenClaimantFails, testResolvePayWrongClaimantFails |
 
+Off-chain judging is tested outside Foundry, in the bot (`bot/test/`, Vitest) and the app (`app/test/`, Vitest):
+
+| Threat | Tests |
+|---|---|
+| T-2 / T-10 bot facts (mention incident) | `bot/test/decide.test.ts`: "a merged PR by the claimant that only mentions the issue (Fixes another issue) is not the work", "pays once the same PR says it fixes this issue", "does not refund a completed issue when another author's PR merely mentions it"; `bot/test/quorum.test.ts`: "does not relay without a human verifier", "never trusts the comment label" |
+| T-12 on-chain tasks | `bot/test/decide.test.ts`: "pays when the proof transaction calls the contract", "pays a deploy task when the codehash matches", "abstains when the brief changed after the claim", "abstains when the task block was removed after the claim", "abstains when the proof comes from another GitHub login", "abstains when the proof is already used by another bounty", "abstains on a transaction before the claim or past the deadline", "abstains on an RPC failure"; `app/test/formats/task.test.ts`: "briefHashOf changes on any field change" |
+| T-13 human-judged tasks | `bot/test/decide.test.ts`: "abstains for a human-judged task type"; `app/test/wallet/createTask.test.tsx`: "needs at most one curated bot among the three verifiers", "shows the Testing and URL chips only with VITE_HUMAN_TASKS=1"; `app/test/chain/submissions.test.ts`: "flags a comment edited after posting"; `app/test/wallet/reviewFlow.test.tsx`: "disables PAY for a submission posted before the claim", "disables PAY for a submission posted after the deadline", "disables PAY when the claim brief does not match the current task block"; `app/test/formats/formats.test.ts`: "submissionEvidenceHash matches cast" |
+
 ## Review status
-Drafted Nov 19 and updated for claims and native-only QOR against the implemented contract (122/122 Foundry tests). SPEC.md decisions D1–D10 close the open implementation choices. Still to confirm on diana: live precompile return shapes, the EVM version, and window limits.
+Drafted Nov 19; updated Nov 29 against the deployed contract and production use. 126/126 Foundry tests (100% line coverage of `PostmarkEscrow.sol`), 64 bot tests and 519 app tests pass. SPEC.md decisions D1–D10 close the open implementation choices.
+
+Confirmed on diana since the draft: the live `pqcVerify` / `pqcKeyStatus` return shapes (the production escrow `0x13De819fE37133d19287aAFE1991a921F84b9F45` verifies every claim and verdict through them), the EVM version the contract was deployed with, and scoped EVM window limits (every deployment and transaction went through windows). Production evidence: bounties #1–#3 completed claim → 2-of-3 PAY → 24 h window → finalize, and the payee withdrew 10.1 test QOR (`0x961bf677…ea6b`); the bounty #2 false positive (T-10) was found and fixed; bounties #4 and #5 expired unclaimed (T-11, T-13).
