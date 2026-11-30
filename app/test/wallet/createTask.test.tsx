@@ -82,15 +82,15 @@ describe("human-judged tasks", () => {
     expect(humanTaskVerifierError("code", [BOTS[0]!, BOTS[1]!, CUSTOM])).toBeNull();
   });
 
-  it("shows the Testing and URL chips only with VITE_HUMAN_TASKS=1", () => {
+  it("shows the Testing and URL chips unless VITE_HUMAN_TASKS=0", () => {
     const props = { onType: () => {}, fields: { contract: "", function: "", codehash: "" },
       onFields: () => {}, block: null, fieldError: null, matchMessage: null };
-    vi.stubEnv("VITE_HUMAN_TASKS", "");
+    vi.stubEnv("VITE_HUMAN_TASKS", "0");
     const off = render(<TaskPicker taskType="code" {...props} />);
     expect(screen.queryByRole("button", { name: "Testing" })).toBeNull();
     expect(screen.queryByRole("button", { name: "URL deliverable" })).toBeNull();
     off.unmount();
-    vi.stubEnv("VITE_HUMAN_TASKS", "1");
+    vi.stubEnv("VITE_HUMAN_TASKS", "");
     render(<TaskPicker taskType="testing" {...props} block={taskBlockText(TESTING)} />);
     expect(screen.getByRole("button", { name: "Testing" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("button", { name: "URL deliverable" })).toBeInTheDocument();

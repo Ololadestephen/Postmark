@@ -116,8 +116,8 @@ describe("claimed note", () => {
     expect(text(CLAIMANT)).not.toMatch(/Open a pull request/);
   });
 
-  it("gives the claimant the submission instructions and helper on a human task, with the flag on", () => {
-    vi.stubEnv("VITE_HUMAN_TASKS", "1");
+  it("gives the claimant the submission instructions and helper on a human task, by default", () => {
+    vi.stubEnv("VITE_HUMAN_TASKS", "");
     m.task = { type: "testing" };
     const t = text(CLAIMANT);
     expect(t).toMatch(/postmark-submission v1 url=…/);
@@ -125,15 +125,15 @@ describe("claimed note", () => {
     expect(t).toMatch(/build your submission line/);
   });
   it("keeps the report note off for url tasks and hides the helper when the flag is off or for other roles", () => {
-    vi.stubEnv("VITE_HUMAN_TASKS", "1");
+    vi.stubEnv("VITE_HUMAN_TASKS", "");
     m.task = { type: "url" };
     const t = text(CLAIMANT);
     expect(t).toMatch(/postmark-submission v1 url=…/);
     expect(t).not.toMatch(/put the report below/);
-    vi.stubEnv("VITE_HUMAN_TASKS", "");
+    vi.stubEnv("VITE_HUMAN_TASKS", "0");
     expect(text(CLAIMANT)).not.toMatch(/build your submission line/);
     expect(text(CLAIMANT)).not.toMatch(/Open a pull request/);
-    vi.stubEnv("VITE_HUMAN_TASKS", "1");
+    vi.stubEnv("VITE_HUMAN_TASKS", "");
     for (const a of [FUNDER, VERIFIERS[0], undefined]) {
       expect(text(a)).not.toMatch(/build your submission line/);
       expect(text(a)).not.toMatch(/postmark-submission/);

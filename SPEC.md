@@ -508,7 +508,7 @@ codehash: 0x<64 hex>      # optional, onchain-deploy only; keccak256 of the runt
 ```
 
 `testing` and `url` are human-judged types: the bots always abstain on them (see the human-judged
-section below), and the app only offers them in Create when built with `VITE_HUMAN_TASKS=1`. Every
+section below), and the app offers them in Create unless built with `VITE_HUMAN_TASKS=0`. Every
 task type binds the claim to the brief:
 the claim line carries an extra field `brief=0x<64 hex>` where
 `brief = keccak256(abi.encode("postmark-brief-v1", string canonicalText))` and `canonicalText` is the
