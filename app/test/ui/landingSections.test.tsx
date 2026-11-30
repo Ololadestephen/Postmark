@@ -13,10 +13,10 @@ import { BUILT_ON, FAQ, FEATURES, PROOF, STEPS } from "../../src/pages/landing/c
 vi.mock("motion/react", async (orig) => ({ ...(await orig<typeof import("motion/react")>()), useReducedMotion: () => true }));
 
 describe("landing content", () => {
-  it("lists the five steps, six features and six FAQ answers", () => {
+  it("lists the five steps, six features and seven FAQ answers", () => {
     expect(STEPS.map(([t]) => t)).toEqual(["Fund", "Claim", "Verify 2 of 3", "24h challenge", "Withdraw"]);
     expect(FEATURES).toHaveLength(6);
-    expect(FAQ).toHaveLength(6);
+    expect(FAQ).toHaveLength(7);
     expect(BUILT_ON).toContain("ML-DSA-87");
     expect(PROOF.some((p) => p.href?.includes("/address/"))).toBe(true);
   });
@@ -51,7 +51,8 @@ describe("landing sections", () => {
 
   it("Proof and Faq render links and questions", () => {
     render(<><Proof /><Faq /></>);
-    expect(screen.getByRole("link", { name: "resolveDispute" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "withdraw 10.1 test QOR" })).toHaveAttribute("href", expect.stringContaining("0x961bf677"));
+    expect(screen.getByText("What kinds of work can I fund?")).toBeInTheDocument();
     expect(screen.getByText("Where do my keys live?")).toBeInTheDocument();
   });
 

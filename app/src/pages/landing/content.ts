@@ -2,11 +2,11 @@ import { ESCROW_ADDRESS, explorerAddress, explorerTx } from "../../chain/config"
 
 
 export const BUILT_ON = [
-  "QoreChain diana", "ML-DSA-87", "pqcVerify 0x…0a01", "pqcKeyStatus 0x…0a02", "GitHub",
+  "QoreChain diana", "ML-DSA-87", "pqcVerify 0x…0a01", "pqcKeyStatus 0x…0a02", "GitHub", "diana chain data",
 ];
 
 export const STEPS = [
-  ["Fund", "A maintainer escrows test QOR against a real GitHub issue or PR."],
+  ["Fund", "A funder escrows test QOR against a GitHub issue: code, an onchain task, testing, or a URL deliverable."],
   ["Claim", "A contributor comments on the issue, then claims with an ML-DSA-87 signature."],
   ["Verify 2 of 3", "Three verifiers sign a verdict; any two matching seals settle it."],
   ["24h challenge", "Every verdict sits open a day. Anyone can post a bond and dispute it."],
@@ -17,7 +17,7 @@ export const FEATURES: [string, string][] = [
   ["PQ-signed claims", "Claims carry an ML-DSA-87 signature checked by a chain precompile, not by us."],
   ["2-of-3 quorum", "Two matching verifier seals release the escrow. No single signer can settle alone."],
   ["Bonded disputes", "A dispute posts a bond that freezes the payout until verifiers rule again."],
-  ["GitHub merge check", "Verdict evidence binds to the merged PR — the payout can't drift from the work."],
+  ["Five bounty types", "Code is checked against the merged PR, onchain tasks against diana chain data, testing and URL deliverables by human verifiers."],
   ["Sign with QoreX", "ML-DSA-87 signing happens in QoreX; your post-quantum secret never leaves it."],
   ["Pull payouts", "Pull payments: payee credits withdraw only while a live PQ key is registered."],
 ];
@@ -27,19 +27,23 @@ export interface ProofItem { label: string; value: string; mono: boolean; href?:
 export const PROOF: ProofItem[] = [
   { label: "production escrow", value: ESCROW_ADDRESS, mono: true,
     href: explorerAddress(ESCROW_ADDRESS) },
-  { label: "bounty #17 dispute resolved", value: "resolveDispute", mono: false,
-    href: explorerTx("0xeaf7dde973740f3fd2838fba70df3bf0ce6065f0829aa951e5147d1a5af3e8a0") },
-  { label: "bounty #17 payout withdrawn", value: "withdraw", mono: false,
-    href: explorerTx("0x9aaabb1eb2a780bca7e0093fdbe78445825c231abd154d350c3516548f089cac") },
-  { label: "bounty #18 finalized", value: "finalize", mono: false,
-    hash: "0xd4b904905997b9cfbb096833c71d7ccb8dc318b2563e77ea87dd0d30ee1a8601",
-    href: explorerTx("0xd4b904905997b9cfbb096833c71d7ccb8dc318b2563e77ea87dd0d30ee1a8601"),
-    note: "e2e contract, finalized after the real 24h window" },
+  { label: "bounty #3 verdict", value: "2-of-3 PAY", mono: false,
+    href: explorerTx("0xaacfa1c0f5173dd2b42827567a28cabb1fb67f1c82451398272bb47f0a4fc101"),
+    note: "real GitHub issue, signed by the verifier bots" },
+  { label: "bounty #3 finalized", value: "finalize", mono: false,
+    hash: "0xc1174bb5b3f1c735c4f276f7877fd1703c1a7c4cb016bb01e94c4e1d3c3b98d0",
+    href: explorerTx("0xc1174bb5b3f1c735c4f276f7877fd1703c1a7c4cb016bb01e94c4e1d3c3b98d0"),
+    note: "after the real 24h challenge window" },
+  { label: "payout withdrawn", value: "withdraw 10.1 test QOR", mono: false,
+    href: explorerTx("0x961bf677522f4d636d7f10a21567a703258734a35452bdb529d3e2aff257ea6b"),
+    note: "an outside contributor's three payouts, one transaction" },
   { label: "test suite", value: "Foundry tests, real ML-DSA-87 signatures", count: "126", mono: false },
   { label: "audit", value: "QCAI Contract Auditor — docs/AUDIT.md", mono: false },
 ];
 
 export const FAQ = [
+  ["What kinds of work can I fund?",
+   "Five types. Code: a merged PR that closes the issue. On-chain call or deploy: a transaction from the claimant, checked against diana chain data. Testing and URL deliverable: the claimant posts a link to the report or deliverable, and human verifiers judge it. The verifier bots judge code and onchain work; at least two of the three verifiers on a testing or URL bounty must be people."],
   ["Is this real money?",
    "No. Postmark pays in diana test QOR, which has no monetary value. It's a testnet payout demonstration."],
   ["Where do my keys live?",
