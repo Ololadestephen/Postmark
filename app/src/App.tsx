@@ -8,6 +8,7 @@ import { ToastProvider } from "./components/Toasts";
 import { GithubRateLimitToast } from "./components/GithubRateLimitToast";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Shell } from "./components/Shell";
+import { ScrollToTop } from "./components/ScrollToTop";
 import Landing from "./pages/Landing";
 import NotFound from "./pages/NotFound";
 
@@ -37,6 +38,7 @@ export default function App() {
         <GithubRateLimitToast />
         <IndexerProvider>
           <Shell>
+            <ScrollToTop />
             <Routes>
               <Route path="/" element={<B><Landing /></B>} />
               <Route path="/explore" element={<B><Explore /></B>} />
