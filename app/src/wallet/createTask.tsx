@@ -7,6 +7,34 @@ import type { GhIssue, GhPull } from "../github/client";
 import type { GithubRef } from "../github/parse";
 import { humanTasksEnabled } from "../flags";
 import { VERIFIERS } from "../data/verifiers";
+import { livePqcKey } from "../chain/pqc";
+import { toast } from "../components/Toasts";
+
+/**
+ * Validate the three verifier slots for live ML-DSA-87 keys.
+ * Shows user‑friendly toast messages when a verifier is missing a key
+ * or when two verifiers share the same key.
+ * Returns `true` only when all three verifiers have distinct, live keys.
+ */
+export async function validateVerifierPqcKeys(verifiers: `0x${string}`[]): Promise<boolean> {
+  const seen = new Set<string>();
+  for (let i = 0; i < verifiers.length; i++) {
+    const addr = verifiers[i];
+    // livePqcKey returns the key string or null if not registered
+    const key = await livePqcKey(addr).catch(() => null);
+    if (!key) {
+      toast({ kind: "error", title: "Verifier key missing", text: `Verifier ${i + 1} has no live ML-DSA-87 key.` });
+      return false;
+    }
+    const lower = key.toLowerCase();
+    if (seen.has(lower)) {
+      toast({ kind: "error", title: "Duplicate verifier key", text: `Verifiers ${i + 1} and another share the same ML-DSA-87 key.` });
+      return false;
+    }
+    seen.add(lower);
+  }
+  return true;
+}
 
 export type PickerType = "code" | "onchain-call" | "onchain-deploy" | "testing" | "url";
 
