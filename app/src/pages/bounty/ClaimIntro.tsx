@@ -23,7 +23,7 @@ export function ClaimIntro({ meta }: { meta: BountyMeta }) {
         {steps.map((s, i) => (
           <li key={s.title} className="flex gap-3 text-sm text-charcoal">
             <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ink/10 font-mono text-xs">{i + 1}</span>
-            <span><span className="font-medium text-ink">{s.title}</span> — {s.hint}</span>
+            <span><span className="font-medium text-ink">{s.title}</span>: {s.hint}</span>
           </li>
         ))}
       </ol>

@@ -75,7 +75,7 @@ export function ProofHelper({ id, bounty, task }: { id: bigint; bounty: Bounty; 
       )}
       {result && proofCheckPassed(result) && (
         <div className="mt-3">
-          <p className="text-xs text-gray">All checks pass — post this line on the issue:</p>
+          <p className="text-xs text-gray">All checks pass. Post this line on the issue:</p>
           <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-stretch">
             <code className="w-full grow break-all rounded-lg border border-ink/10 bg-paper p-3 font-mono text-xs text-ink">{line}</code>
             <button type="button" onClick={copyLine}

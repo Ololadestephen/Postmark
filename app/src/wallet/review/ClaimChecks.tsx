@@ -27,8 +27,8 @@ export function ClaimUnderReview({ bounty, disputed }: { bounty: Bounty; dispute
       {disputed && (
         <p className="mt-3 text-xs text-gray">
           The initial verdict ({bounty.initialOutcome === 0 ? "PAY" : "REFUND"}) is frozen.
-          A DISPUTE verdict that changes the outcome <em>upholds</em> the dispute — the disputer
-          gets bond + challenge reward. One that repeats it <em>rejects</em> the dispute — the bond
+          A DISPUTE verdict that changes the outcome <em>upholds</em> the dispute: the disputer
+          gets bond + challenge reward. One that repeats it <em>rejects</em> the dispute: the bond
           goes to the payee (or funder if none) and the reward to the funder.
         </p>
       )}
@@ -57,8 +57,8 @@ export function IdentityCard({ meta, disputed, status, error, identity, disputeC
       {identity && (
         <p className="mt-2 text-sm">
           {identity.matches
-            ? <span className="text-deep">identity matches — @{identity.login}, comment {identity.commentId.toString()}</span>
-            : <span className="text-orange">identity mismatch — recomputed hash ≠ stored payeeIdentityHash (@{identity.login})</span>}
+            ? <span className="text-deep">identity matches: @{identity.login}, comment {identity.commentId.toString()}</span>
+            : <span className="text-orange">identity mismatch: recomputed hash ≠ stored payeeIdentityHash (@{identity.login})</span>}
           {" "}<a className={COMMENT_LINK} href={identity.url} target="_blank" rel="noreferrer">comment</a>
         </p>
       )}
@@ -66,7 +66,7 @@ export function IdentityCard({ meta, disputed, status, error, identity, disputeC
         disputeComment
           ? <p className="mt-2 text-sm text-gray">dispute comment by @{disputeComment.login} ·{" "}
               <a className={COMMENT_LINK} href={disputeComment.url} target="_blank" rel="noreferrer">comment {disputeComment.commentId.toString()}</a></p>
-          : <p className="mt-2 text-sm text-orange">No comment re-hashes to the stored disputeEvidenceHash — resolution evidence can't be built.</p>
+          : <p className="mt-2 text-sm text-orange">No comment re-hashes to the stored disputeEvidenceHash. Resolution evidence can't be built.</p>
       )}
     </Card>
   );
@@ -99,7 +99,7 @@ export function PrCheckCard({ meta, pr }: { meta: BountyMeta; pr: {
       </div>
       {pr.candidates && meta.kind === 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
-          {pr.candidates.length === 0 && <p className="text-sm text-gray">No cross-referenced PRs — paste one.</p>}
+          {pr.candidates.length === 0 && <p className="text-sm text-gray">No cross-referenced PRs: paste one.</p>}
           {pr.candidates.map((n) => (
             <button key={n} type="button" onClick={() => void pr.check(meta.ownerRepo, n)}
               className="rounded-full border border-ink/15 px-3 py-1 font-mono text-xs text-ink hover:border-salmon/50">
@@ -123,7 +123,7 @@ export function PrCheckCard({ meta, pr }: { meta: BountyMeta; pr: {
         </ul>
       )}
       {failed > 0 && (
-        <p className="mt-2 text-xs text-orange">{failed} check{failed > 1 ? "s" : ""} failed — warnings only; the verdict is your judgment.</p>
+        <p className="mt-2 text-xs text-orange">{failed} check{failed > 1 ? "s" : ""} failed: warnings only; the verdict is your judgment.</p>
       )}
     </Card>
   );
@@ -169,7 +169,7 @@ export function ProofCheckCard({ task, proof }: { task: Task; proof: {
         </ul>
       )}
       {failed > 0 && (
-        <p className="mt-2 text-xs text-orange">{failed} check{failed > 1 ? "s" : ""} failed — warnings only; the verdict is your judgment.</p>
+        <p className="mt-2 text-xs text-orange">{failed} check{failed > 1 ? "s" : ""} failed: warnings only; the verdict is your judgment.</p>
       )}
     </Card>
   );
@@ -190,24 +190,24 @@ export function SubmissionsCard({ task, brief, scanned, login, itemUrl, subs, de
   deadline: bigint; now: bigint;
 }) {
   const briefItem = !scanned ? null
-    : !brief ? { label: "the claim line has a task brief", ok: false, note: "the claim is not bound to this task — PAY stays off" }
+    : !brief ? { label: "the claim line has a task brief", ok: false, note: "the claim is not bound to this task: PAY stays off" }
     : { label: "claim brief matches the issue's task block", ok: brief === briefHashOf(task),
         note: "the brief changed after the claim" };
   const selected = subs.submissions?.find((s) => s.commentId === subs.selectedId) ?? null;
   return (
     <Card>
-      <SectionLabel>submission check — human-judged task</SectionLabel>
+      <SectionLabel>submission check: human-judged task</SectionLabel>
       <p className="mt-2 text-sm text-gray">
         Task: <span className="text-ink">{task.type}</span>. The bots abstain on human-judged
-        tasks — the verdict is your call, checked against the submission comments.
+        tasks. The verdict is your call, checked against the submission comments.
       </p>
       {briefItem && (
         <p className={`mt-2 text-sm ${briefItem.ok ? "text-deep" : "text-orange"}`}>
-          {briefItem.ok ? "✓" : "✗"} {briefItem.label}{!briefItem.ok ? ` — ${briefItem.note}` : ""}
+          {briefItem.ok ? "✓" : "✗"} {briefItem.label}{!briefItem.ok ? `: ${briefItem.note}` : ""}
         </p>
       )}
       {!scanned && (
-        <p className="mt-2 text-sm text-gray">Scan comments above first — submissions are matched to the claim comment's GitHub login.</p>
+        <p className="mt-2 text-sm text-gray">Scan comments above first. Submissions are matched to the claim comment's GitHub login.</p>
       )}
       {scanned && (
         <button type="button" onClick={() => void subs.load()} disabled={subs.busy}

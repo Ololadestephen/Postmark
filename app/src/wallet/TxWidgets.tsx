@@ -37,7 +37,7 @@ export function TxStatusPanel({ state, onRetry }: { state: TxState; onRetry?: ((
       )}
       {state.phase === "checking" && <p className="text-gray">Checking chain, key and window…</p>}
       {state.phase === "simulating" && <p className="text-gray">Simulating on diana…</p>}
-      {state.phase === "ready" && <p className="text-gray">Ready — confirm in the wallet.</p>}
+      {state.phase === "ready" && <p className="text-gray">Ready: confirm in the wallet.</p>}
       {state.phase === "wallet" && <p className="text-gray">Waiting for the wallet…</p>}
       {(state.phase === "ready" || state.phase === "wallet" || state.phase === "submitted") && <MaxFee state={state} />}
       {state.phase === "submitted" && (

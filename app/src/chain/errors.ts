@@ -107,7 +107,7 @@ export function classifyWindowRefusal(text: string): string | null {
   if (t.includes("no registered post-quantum key"))
     return "This account has no registered post-quantum key on diana.";
   if (t.includes("nonce too low"))
-    return "Stale nonce — retry; the account already sent a newer transaction.";
+    return "Stale nonce. Retry; the account already sent a newer transaction.";
   if (t.includes("only replay-protected"))
     return "The wallet sent a pre-EIP-155 transaction. Enable chain-id signing (chain 9800).";
   return null;

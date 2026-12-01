@@ -75,7 +75,7 @@ const stepsFor = (showTypes: () => void): Record<Exclude<TabId, "types">, Step[]
     REGISTER_KEY,
     IMPORT_PHRASE,
     { title: "Connect your EVM wallet",
-      body: "Today the EVM wallet you send transactions from (for example MetaMask) must hold the same account as QoreX — QoreX can sign, but it cannot send EVM transactions yet.",
+      body: "Today the EVM wallet you send transactions from (for example MetaMask) must hold the same account as QoreX. QoreX can sign, but it cannot send EVM transactions yet.",
       action: <button type="button" className={`${btn} mt-2`} onClick={connectWallet}>Connect wallet</button> },
     { title: "Check the “Before you fund” list",
       body: "The Create page shows what's still missing and shows the rest, including how to open the EVM access window in QoreX.",
@@ -86,7 +86,7 @@ const stepsFor = (showTypes: () => void): Record<Exclude<TabId, "types">, Step[]
       body: (<>
         On Create, paste the issue URL; the type buttons appear under it: Code, On-chain call, On-chain deploy,
         Testing or URL deliverable. For anything but Code, Create shows a small{" "}
-        <code className="font-mono text-ink">postmark-task</code> block — paste it into the issue body so the
+        <code className="font-mono text-ink">postmark-task</code> block: paste it into the issue body so the
         verifiers know the task.
       </>),
       action: <button type="button" className={`${btn} mt-2`} onClick={showTypes}>Bounty types</button> },
@@ -135,7 +135,7 @@ interface BountyType { name: string; work: ReactNode; posts: ReactNode; decides:
 const BOUNTY_TYPES: BountyType[] = [
   { name: "Code",
     work: (<>A merged pull request by the claimant that says <code className="font-mono text-ink">Fixes #N</code>{" "}
-      (or Closes/Resolves #N) — a mere mention doesn't count.</>),
+      (or Closes/Resolves #N). A mere mention doesn't count.</>),
     posts: "The pull request.",
     decides: "The verifier bots check GitHub." },
   { name: "On-chain call",
@@ -149,12 +149,12 @@ const BOUNTY_TYPES: BountyType[] = [
   { name: "Testing",
     work: "Test what the brief asks and write a report with evidence.",
     posts: (<>One comment whose first line is <code className="font-mono text-ink">postmark-submission v1 url=https://…</code>{" "}
-      (a link to screenshots), with the report below it — not edited afterwards.</>),
-    decides: "Human verifiers — the bots abstain, so at least two of the three verifiers must be people." },
+      (a link to screenshots), with the report below it, not edited afterwards.</>),
+    decides: "Human verifiers: the bots abstain, so at least two of the three verifiers must be people." },
   { name: "URL deliverable",
-    work: "Anything delivered at a public URL — a guide, a design, a video.",
+    work: "Anything delivered at a public URL: a guide, a design, a video.",
     posts: <>A <code className="font-mono text-ink">postmark-submission v1 url=https://…</code> comment with the deliverable's URL.</>,
-    decides: "Human verifiers — at least two people." },
+    decides: "Human verifiers: at least two people." },
 ];
 
 export default function Start() {
@@ -166,7 +166,7 @@ export default function Start() {
       <PageHeader>
         <h1 className="font-sans text-4xl font-semibold tracking-tight text-ink">Get started</h1>
         <p className="mt-2 max-w-xl text-sm text-charcoal">
-          Pick what you want to do. Everything here runs on QoreChain diana testnet — test QOR, no monetary value.
+          Pick what you want to do. Everything here runs on QoreChain diana testnet (test QOR, no monetary value).
         </p>
       </PageHeader>
       <PageBody>

@@ -47,7 +47,7 @@ export function useVerdictSigning(
       if (!key.live) throw new Error(`Verifier #${index}'s ML-DSA-87 key is not live on diana.`);
       const ok = await mldsa87.verify(hexToBytes(key.pubkey), hexToBytes(built.message), hexToBytes(signature));
       if (!ok) {
-        throw new Error("The returned signature failed local ML-DSA-87 verification — refusing to record it.");
+        throw new Error("The returned signature failed local ML-DSA-87 verification. Refusing to record it.");
       }
       setSignedIndex(index);
       onSigned(index, signature);

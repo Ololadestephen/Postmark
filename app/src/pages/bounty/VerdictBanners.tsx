@@ -22,14 +22,14 @@ export function PendingVerdict({ id, bounty: b, meta }: { id: bigint; bounty: Bo
         {!isZeroAddress(b.payee) && (
           <> to <AddressLink address={b.payee} className="font-mono hover:text-deep" />
           {" "}· <Qor wei={b.amount} /></>)}
-        {" "}— the payout is frozen until the challenge window closes.
+        . The payout is frozen until the challenge window closes.
       </p>
       <p className="mt-1 font-mono text-xs text-gray">
         challenge window <Countdown to={b.challengeEndsAt} />
       </p>
       {closed && (
         <p role="status" className="mt-4 rounded-lg bg-lime px-4 py-3 text-sm font-semibold text-ink">
-          Challenge window closed — ready to finalize. Anyone can finalize this payout.
+          Challenge window closed: ready to finalize. Anyone can finalize this payout.
         </p>
       )}
       <Suspense fallback={null}>
@@ -44,7 +44,7 @@ export function PendingVerdict({ id, bounty: b, meta }: { id: bigint; bounty: Bo
 export function DisputedBanner({ bounty: b }: { bounty: Bounty }) {
   return (
     <Card tone="warn">
-      <SectionLabel tone="warn">payout frozen — disputed</SectionLabel>
+      <SectionLabel tone="warn">payout frozen: disputed</SectionLabel>
       <p className="mt-2 text-sm text-gray">
         <AddressLink address={b.disputer} className="font-mono hover:text-deep" />
         {" "}bonded <Qor wei={b.bondAmount} /> against the

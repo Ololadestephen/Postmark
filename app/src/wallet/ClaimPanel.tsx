@@ -71,14 +71,14 @@ function ClaimPanelBody({ id, bounty, meta }: { id: bigint; bounty: Bounty; meta
   if (taskInfo.error) {
     return (
       <Card className="text-sm text-orange">
-        Couldn't read the issue from GitHub —{" "}
+        Couldn't read the issue from GitHub:{" "}
         <button type="button" onClick={() => taskInfo.refetch()}
           className="font-medium text-deep underline underline-offset-4">retry</button>
       </Card>
     );
   }
   if (taskInfo.invalid) {
-    return <Card className="text-sm text-orange">Can't claim this bounty: the issue's task block is invalid — {taskInfo.invalid}.</Card>;
+    return <Card className="text-sm text-orange">Can't claim this bounty: the issue's task block is invalid: {taskInfo.invalid}.</Card>;
   }
   const me = address.toLowerCase();
   if (role.role === "funder") {
@@ -89,7 +89,7 @@ function ClaimPanelBody({ id, bounty, meta }: { id: bigint; bounty: Bounty; meta
   }
   const t = nowSec();
   if (t >= bounty.deadline) {
-    return <Card className="text-sm text-gray">Claiming is closed — the deadline has passed.</Card>;
+    return <Card className="text-sm text-gray">Claiming is closed: the deadline has passed.</Card>;
   }
   if (bounty.claimTimeout > bounty.deadline - t) {
     return <Card className="text-sm text-gray">The claim window no longer fits before the deadline.</Card>;
@@ -105,7 +105,7 @@ function ClaimPanelBody({ id, bounty, meta }: { id: bigint; bounty: Bounty; meta
         c.claimant === me && c.bountyId === Number(id)
         && c.escrow === ESCROW_ADDRESS.toLowerCase());
       if (hits.length === 0) {
-        setScanError("No claim line from your address on this item yet — post the comment first, then rescan.");
+        setScanError("No claim line from your address on this item yet: post the comment first, then rescan.");
         return;
       }
       // multiple matches: take the earliest comment (comments arrive chronologically)
@@ -146,7 +146,7 @@ function ClaimPanelBody({ id, bounty, meta }: { id: bigint; bounty: Bounty; meta
       if (!key.live) throw new Error("Your ML-DSA-87 key is not live on diana.");
       const ok = mldsa87.verify(hexToBytes(key.pubkey), hexToBytes(message), hexToBytes(signature));
       if (!ok) {
-        throw new Error("The returned signature failed local ML-DSA-87 verification — refusing to send it. Check the signer's key matches your account.");
+        throw new Error("The returned signature failed local ML-DSA-87 verification. Refusing to send it. Check the signer's key matches your account.");
       }
       setSignature(signature);
       setStep("send");
@@ -215,7 +215,7 @@ function ClaimPanelBody({ id, bounty, meta }: { id: bigint; bounty: Bounty; meta
           <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-stretch">
             <code className="w-full grow break-all rounded-lg border border-ink/10 bg-paper p-3 font-mono text-xs text-ink">{line}</code>
             <button type="button"
-              onClick={() => { void navigator.clipboard.writeText(line); toast({ kind: "success", title: "Copied", text: "Claim line copied — post it as a GitHub comment." }); }}
+              onClick={() => { void navigator.clipboard.writeText(line); toast({ kind: "success", title: "Copied", text: "Claim line copied: post it as a GitHub comment." }); }}
               className="shrink-0 rounded-lg bg-deep px-5 py-2 text-sm font-medium text-paper hover:brightness-110">Copy</button>
           </div>
         </li>
@@ -232,7 +232,7 @@ function ClaimPanelBody({ id, bounty, meta }: { id: bigint; bounty: Bounty; meta
             <>
               <p className="mt-2 text-sm text-gray">After you've posted it, we look it up on GitHub.</p>
               <button type="button" onClick={() => void scan()} disabled={scanning || step !== "identity"} className={`mt-3 ${btn}`}>
-                {scanning ? "Scanning comments…" : "I've posted it — find my comment"}
+                {scanning ? "Scanning comments…" : "I've posted it: find my comment"}
               </button>
             </>
           )}
@@ -254,7 +254,7 @@ function ClaimPanelBody({ id, bounty, meta }: { id: bigint; bounty: Bounty; meta
               </p>
               {myKey.data && !myKey.data.live && (
                 <p role="alert" className="mt-2 text-sm text-orange">
-                  Your connected account has no live ML-DSA-87 key on diana — claims will revert with KeyIneligible.
+                  Your connected account has no live ML-DSA-87 key on diana. Claims will revert with KeyIneligible.
                 </p>
               )}
               {qoreXSigns && <p className="mt-2 text-xs text-gray">QoreX will sign as {qorex.qorAddress}.</p>}

@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { GithubRateLimitError } from "../github/client";
 import { useToast } from "./Toasts";
 
-export const RATE_LIMIT_TOAST = "GitHub is rate-limiting us — try again in a few minutes.";
+export const RATE_LIMIT_TOAST = "GitHub is rate-limiting us. Try again in a few minutes.";
 
 /** One warning toast whenever a GitHub query fails because of the rate limit. */
 export function GithubRateLimitToast() {

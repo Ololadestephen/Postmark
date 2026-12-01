@@ -32,7 +32,7 @@ function WalletPrompt({ bounty: b }: { bounty: Bounty }) {
   const now = nowSec();
   const text = b.state === STATE.Open && now < b.deadline ? null
     : b.state === STATE.Pending && now >= b.challengeEndsAt
-      ? "Challenge window closed — ready to finalize. Connect a wallet to finalize this payout; anyone can."
+      ? "Challenge window closed: ready to finalize. Connect a wallet to finalize this payout; anyone can."
     : b.state === STATE.Open || b.state === STATE.Claimed || b.state === STATE.Pending
       ? "Connect a wallet to see the actions available to you." : null;
   if (!text) return null;

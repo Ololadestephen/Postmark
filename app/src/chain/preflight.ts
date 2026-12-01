@@ -28,7 +28,7 @@ const UQOR_PER_WEI = 1_000_000_000_000n; // 1 QOR = 1e18 wei = 1e6 uqor
 export function preflightTx(i: PreflightInput): Preflight {
   if (!i.connected) return { ok: false, reason: "Connect an EVM wallet first." };
   if (i.chainId !== 9800) {
-    return { ok: false, reason: "Wrong network — switch the wallet to QoreChain diana (chain 9800)." };
+    return { ok: false, reason: "Wrong network: switch the wallet to QoreChain diana (chain 9800)." };
   }
   if (i.pqcLive === false) {
     return { ok: false, reason: "This account has no live ML-DSA-87 key registered on diana." };

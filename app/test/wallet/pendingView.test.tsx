@@ -24,7 +24,7 @@ describe("Pending verdict view", () => {
 
   it("says the payout is ready to finalize once the window has closed", () => {
     render(<PendingVerdict id={13n} bounty={pendingEnding(now() - 60n)} meta={META} />);
-    expect(screen.getByRole("status")).toHaveTextContent("Challenge window closed — ready to finalize");
+    expect(screen.getByRole("status")).toHaveTextContent("Challenge window closed: ready to finalize");
     expect(screen.queryByPlaceholderText("your GitHub login")).toBeNull();
   });
 });

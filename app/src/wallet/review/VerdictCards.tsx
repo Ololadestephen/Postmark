@@ -37,7 +37,7 @@ export function DecisionCard({ disputed, canPay, canResolve, scanDone, builder, 
         </span>
       </div>
       {disputed && !canResolve && !scanDone && (
-        <p className="mt-2 text-xs text-gray">Scan comments first — the dispute comment id feeds the resolution evidence.</p>
+        <p className="mt-2 text-xs text-gray">Scan comments first. The dispute comment id feeds the resolution evidence.</p>
       )}
       {builder.error && <Alert>{builder.error}</Alert>}
       {built && (

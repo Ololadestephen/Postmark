@@ -14,7 +14,7 @@ describe("WindowSteps", () => {
     expect(screen.getByText(/Settings, Security, EVM access window/)).toBeInTheDocument();
     expect(screen.getByText(/to 1000 \(about 20 minutes\)/)).toBeInTheDocument();
     expect(screen.getByText(/must cover the amount you send plus fees/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "I opened it — check again" }));
+    fireEvent.click(screen.getByRole("button", { name: "I opened it: check again" }));
     expect(spy).toHaveBeenCalledWith({ queryKey: ["evmWindow"] });
   });
   it("retries the blocked action when given onRetry", () => {
@@ -22,7 +22,7 @@ describe("WindowSteps", () => {
     const spy = vi.spyOn(qc, "invalidateQueries");
     const onRetry = vi.fn();
     render(<QueryClientProvider client={qc}><WindowSteps qorAddress="qor1abc" onRetry={onRetry} /></QueryClientProvider>);
-    fireEvent.click(screen.getByRole("button", { name: "I opened it — try again" }));
+    fireEvent.click(screen.getByRole("button", { name: "I opened it: try again" }));
     expect(onRetry).toHaveBeenCalledTimes(1);
     expect(spy).toHaveBeenCalledWith({ queryKey: ["evmWindow"] });
   });

@@ -116,7 +116,7 @@ export function VerifierPicker({ slots, onChange, connected, children }: {
   }, [needsMore, openManual, slots]);
   const invite = () => {
     void navigator.clipboard.writeText(inviteMessage(`${window.location.origin}${JOIN_VERIFIER_PATH}`));
-    toast({ kind: "success", title: "Copied", text: "Invite message copied — send it to a friend." });
+    toast({ kind: "success", title: "Copied", text: "Invite message copied: send it to a friend." });
   };
   return (
     <div>

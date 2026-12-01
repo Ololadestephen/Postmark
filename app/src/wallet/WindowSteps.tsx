@@ -18,7 +18,7 @@ export function WindowSteps({ qorAddress, capQor, sendsValue = false, onRetry }:
         {sendsValue && " It must cover the amount you send plus fees."} Open the window before clicking the action; opening it advances the account nonce.</p>
       <button type="button" onClick={() => { void qc.invalidateQueries({ queryKey: ["evmWindow"] }); onRetry?.(); }}
         className="mt-2 rounded-md border border-ink/20 bg-white px-2.5 py-1 text-xs font-medium hover:bg-ink/5">
-        {onRetry ? "I opened it — try again" : "I opened it — check again"}
+        {onRetry ? "I opened it: try again" : "I opened it: check again"}
       </button>
     </div>
   );

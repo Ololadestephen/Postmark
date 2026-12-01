@@ -50,7 +50,7 @@ export function Disputes() {
           <p className="mt-5 leading-relaxed text-paper/85">
             During the 24-hour window anyone can post a bond and dispute.
             The bond freezes the payout, and the verifiers rule on a second
-            verdict — the same 2-of-3 quorum, the same ML-DSA-87 seals. If the
+            verdict: the same 2-of-3 quorum, the same ML-DSA-87 seals. If the
             dispute is upheld, the disputer takes the bond and the challenge
             reward; if it is rejected, the bond goes to the verdict's payee
             and the reward to the funder.
@@ -62,7 +62,7 @@ export function Disputes() {
           </div>
           <span className="text-salmon">Disputed</span>(bounty, disputer, bond)<br />
           → payout frozen<br />
-          <span className="text-leaf">DisputeResolved(upheld=false)</span> — PAY stands<br />
+          <span className="text-leaf">DisputeResolved(upheld=false)</span>: PAY stands<br />
           → payee credited principal + bond (gated)<br />
           → funder credited challenge reward<br />
           <span className="text-lime">Settled(Paid)</span>

@@ -50,7 +50,7 @@ export function Skeleton({ className = "" }: { className?: string }) {
 }
 
 export function shortAddr(a: string | undefined | null) {
-  return a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "—";
+  return a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "-";
 }
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {

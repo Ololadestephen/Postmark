@@ -30,7 +30,7 @@ export function BundleCard({ bounty, disputed, bundleView, onSubmit, onCopy, onC
             <a className="text-ink hover:text-deep" href={explorerAddress(bounty.verifiers[i]!)} target="_blank" rel="noreferrer">
               verifier {i} · {shortAddr(bounty.verifiers[i])}</a>
             <span className={v.sigStatus[i] ? SIG_STATUS_TONE[v.sigStatus[i]!] : "text-gray"}>
-              {v.bundle?.signatures[i] ? (v.sigStatus[i] ?? "pending") : "—"}
+              {v.bundle?.signatures[i] ? (v.sigStatus[i] ?? "pending") : "-"}
             </span>
           </div>
         ))}
@@ -58,7 +58,7 @@ export function BundleCard({ bounty, disputed, bundleView, onSubmit, onCopy, onC
         {disputed ? `Submit resolution (${validCount}/3 valid)` : `Submit verdict (${validCount}/3 valid)`}
       </button>
       {validCount >= 2 && (
-        <p className="mt-1 text-xs text-gray">Anyone can relay this — signatures prove themselves.</p>
+        <p className="mt-1 text-xs text-gray">Anyone can relay this: signatures prove themselves.</p>
       )}
       {children}
     </Card>

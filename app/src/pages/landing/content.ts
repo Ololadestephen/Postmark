@@ -38,7 +38,7 @@ export const PROOF: ProofItem[] = [
     href: explorerTx("0x961bf677522f4d636d7f10a21567a703258734a35452bdb529d3e2aff257ea6b"),
     note: "an outside contributor's three payouts, one transaction" },
   { label: "test suite", value: "Foundry tests, real ML-DSA-87 signatures", count: "126", mono: false },
-  { label: "audit", value: "QCAI Contract Auditor — docs/AUDIT.md", mono: false },
+  { label: "audit", value: "QCAI Contract Auditor: docs/AUDIT.md", mono: false },
 ];
 
 export const FAQ = [

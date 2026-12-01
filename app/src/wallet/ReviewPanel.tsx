@@ -100,8 +100,8 @@ function ReviewTool({ id, bounty, meta }: { id: bigint; bounty: Bounty; meta: Bo
             <SectionLabel>task block</SectionLabel>
             <p className="mt-2 text-sm text-orange">
               {taskInfo.invalid
-                ? <>The issue's task block is invalid — {taskInfo.invalid}. The bots will abstain; there is no PR check to run.</>
-                : <>The claim line carries a task brief but the issue has no task block now — the block was removed after the claim. The bots will abstain; there is no PR check to run.</>}
+                ? <>The issue's task block is invalid: {taskInfo.invalid}. The bots will abstain; there is no PR check to run.</>
+                : <>The claim line carries a task brief but the issue has no task block now: the block was removed after the claim. The bots will abstain; there is no PR check to run.</>}
             </p>
           </Card>
         ) : <PrCheckCard meta={meta} pr={pr} />}
@@ -129,7 +129,7 @@ function ReviewTool({ id, bounty, meta }: { id: bigint; bounty: Bounty; meta: Bo
               return;
             }
             void navigator.clipboard.writeText(formatVerdictComment(b, { signerIndex: i, signer: bounty.verifiers[i]!, kind: "human" }));
-            toast({ kind: "success", title: "Copied", text: "Verdict comment copied — post it on the GitHub issue or PR." });
+            toast({ kind: "success", title: "Copied", text: "Verdict comment copied: post it on the GitHub issue or PR." });
           }}
           onCopy={() => { void navigator.clipboard.writeText(bundle.bundleJson); toast({ kind: "success", title: "Copied", text: "Bundle copied." }); }}>
           <TxStatusPanel state={tx.state} onRetry={tx.retry} />

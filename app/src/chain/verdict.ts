@@ -38,7 +38,7 @@ export async function buildVerdictFor(input: {
     }],
   }) as `0x${string}`;
   if (chainMessage !== message) {
-    throw new Error("The locally built verdict message differs from the contract's — refusing to sign.");
+    throw new Error("The locally built verdict message differs from the contract's. Refusing to sign.");
   }
   return { verdict, message, chainMessage };
 }

@@ -145,7 +145,7 @@ export function useTxAction() {
         });
       } catch (e) {
         if (isUserRejection(e)) {
-          setState({ phase: "ready", error: "Rejected in the wallet — nothing was sent." });
+          setState({ phase: "ready", error: "Rejected in the wallet. Nothing was sent." });
           toast({ kind: "info", title: "Cancelled", text: CANCELLED_MESSAGE });
           return;
         }
@@ -163,9 +163,9 @@ export function useTxAction() {
           return;
         }
       } catch (e) {
-        const error = `Still unconfirmed — check the explorer. ${explainError(e)}`;
+        const error = `Still unconfirmed: check the explorer. ${explainError(e)}`;
         setState({ phase: "failed", hash, error });
-        toast({ kind: "warning", title: "Still waiting for confirmation", text: "It may still land — check the explorer before retrying." });
+        toast({ kind: "warning", title: "Still waiting for confirmation", text: "It may still land. Check the explorer before retrying." });
         return;
       }
       setState({ phase: "confirmed", hash, gasLimit, maxFeeWei });

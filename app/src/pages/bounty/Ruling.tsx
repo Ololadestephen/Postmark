@@ -18,8 +18,8 @@ export function Ruling({ state, events }: { state: number; events: IndexedEvent[
       <p className="mt-2 text-sm text-gray">
         {state === 4 ? "Paid" : "Refunded"}
         {resolved
-          ? <> — the dispute was {upheld ? <span className="text-orange">upheld</span> : <span className="text-deep">rejected</span>}.</>
-          : " — unchallenged verdict finalized."}
+          ? <>: the dispute was {upheld ? <span className="text-orange">upheld</span> : <span className="text-deep">rejected</span>}.</>
+          : ": unchallenged verdict finalized."}
       </p>
       {credits.length > 0 && (
         <ul className="mt-2 space-y-1 font-mono text-xs text-gray">

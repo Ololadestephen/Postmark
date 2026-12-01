@@ -20,7 +20,7 @@ function Body({ bounty }: { bounty: Bounty }) {
   }
   return (
     <Link to="/me" className="block rounded-xl border border-leaf/50 bg-leaf/10 p-4 text-sm font-medium text-ink hover:bg-leaf/20">
-      You were paid — withdraw from your Dashboard →
+      You were paid. Withdraw from your Dashboard →
     </Link>
   );
 }

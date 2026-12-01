@@ -105,7 +105,7 @@ describe("ui primitives", () => {
 
   it("shortens addresses and tolerates missing ones", () => {
     expect(shortAddr("0x478F2A08a81be7CEa42bd34BD6900593fA56c4B6")).toBe("0x478F…c4B6");
-    expect(shortAddr(undefined)).toBe("—");
+    expect(shortAddr(undefined)).toBe("-");
   });
 
   it("links an address to the explorer", () => {

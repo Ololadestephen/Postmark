@@ -119,7 +119,7 @@ function AppFooter() {
             <span className="font-semibold tracking-tight">Postmark</span>
           </div>
           <p className="mt-3 font-mono text-[11px] leading-relaxed text-paper/60">
-            Postmark — diana testnet. Payouts are in test QOR with no monetary value.
+            Postmark: diana testnet. Payouts are in test QOR with no monetary value.
           </p>
         </div>
         <div className="flex gap-12">

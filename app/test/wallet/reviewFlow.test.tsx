@@ -319,7 +319,7 @@ describe("ReviewPanel", () => {
     expect(screen.getByText("claim under review")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Scan comments" }));
-    expect(await screen.findByText(/identity matches — @e2e-claimant/)).toBeInTheDocument();
+    expect(await screen.findByText(/identity matches: @e2e-claimant/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Find linked PRs" }));
     fireEvent.click(await screen.findByRole("button", { name: "#2" }));
@@ -386,9 +386,9 @@ describe("ReviewPanel", () => {
     const setup = async (bounty = testingClaimed()) => {
       m.task = { type: "testing" };
       render(<ReviewPanel id={7n} bounty={bounty} meta={META} />);
-      expect(screen.getByText("submission check — human-judged task")).toBeInTheDocument();
+      expect(screen.getByText("submission check: human-judged task")).toBeInTheDocument();
       fireEvent.click(screen.getByRole("button", { name: "Scan comments" }));
-      await screen.findByText(/identity matches — @e2e-claimant/);
+      await screen.findByText(/identity matches: @e2e-claimant/);
       fireEvent.click(screen.getByRole("button", { name: "Find submissions" }));
     };
 

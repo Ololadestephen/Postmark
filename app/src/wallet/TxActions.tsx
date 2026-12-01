@@ -40,7 +40,7 @@ function ActionsInner({ id, bounty, connected }: { id: bigint; bounty: Bounty; c
       <Card tone="accent">
         <SectionLabel tone="accent">actions</SectionLabel>
         <p className="mt-3 text-sm text-charcoal">
-          {finalize ? "Challenge window closed — ready to finalize. Connect a wallet to finalize this payout; anyone can."
+          {finalize ? "Challenge window closed: ready to finalize. Connect a wallet to finalize this payout; anyone can."
             : "This claim has expired. Connect a wallet to reopen the bounty; anyone can."}
         </p>
         {finalize && <NativeSend call={{ functionName: "finalize", args: [id] }} label="Finalize with QoreX" onConfirmed={done} />}

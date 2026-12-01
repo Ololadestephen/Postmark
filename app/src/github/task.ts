@@ -128,7 +128,7 @@ export function taskDiff(a: Task, b: Task): string[] {
 export function taskIssueMatch(task: Task, issueBody: string | null | undefined):
   { ok: true } | { ok: false; reason: string } {
   const parsed = parseTaskBlock(issueBody);
-  if (!parsed) return { ok: false, reason: "the issue has no task block — paste the one below into its body" };
+  if (!parsed) return { ok: false, reason: "the issue has no task block. Paste the one below into its body" };
   if ("error" in parsed) return { ok: false, reason: `the issue's task block is invalid: ${parsed.error}` };
   const diff = taskDiff(task, parsed.task);
   if (diff.length) return { ok: false, reason: `issue block differs on: ${diff.join(", ")}` };

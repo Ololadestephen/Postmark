@@ -25,12 +25,12 @@ export function taskGate(args: {
   if (!gref || gref.kind !== 0) return { ok: false, message: "Task bounties point at an issue, not a pull request." };
   if (!formTask) return { ok: false, message: formError ?? "Fill in the task fields." };
   if (issue.isPending) return { ok: false, message: null };
-  if (issue.error || !issue.data) return { ok: false, message: "Can't read the issue body from GitHub — try again." };
+  if (issue.error || !issue.data) return { ok: false, message: "Can't read the issue body from GitHub. Try again." };
   const match = taskIssueMatch(formTask, (issue.data as GhIssue).body ?? null);
   if (!match.ok) return { ok: false, message: match.reason };
   if (formTask.type === "onchain-call") {
     if (code.isPending) return { ok: false, message: "Checking the contract on diana…" };
-    if (code.error) return { ok: false, message: "Can't check the contract on diana — try again." };
+    if (code.error) return { ok: false, message: "Can't check the contract on diana. Try again." };
     if (!code.data || code.data === "0x") return { ok: false, message: "That contract has no code on diana." };
   }
   return { ok: true, message: null };

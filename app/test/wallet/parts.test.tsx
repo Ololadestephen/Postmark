@@ -36,7 +36,7 @@ describe("create form parts", () => {
     unmount();
     github.item = { data: undefined, error: new Error("x"), isPending: false };
     const failed = render(<ItemPreview gref={gref} />);
-    expect(screen.getByRole("alert")).toHaveTextContent(/check the URL/);
+    expect(screen.getByRole("alert")).toHaveTextContent(/Check the URL/);
     failed.unmount();
     github.item = { data: { title: "T", state: "closed", user: { login: "u" } }, error: null, isPending: false };
     const closed = render(<ItemPreview gref={gref} />);

@@ -168,7 +168,7 @@ function CreateForm() {
     if (!form.ok || !gref || !taskGate.ok) return;
     const { shared, missing } = await checkKeys(form.parsed.verifiers);
     if (shared) {
-      toast({ kind: "error", title: "Check your verifiers", text: "Two verifier slots share the same PQ key — each verifier needs their own." });
+      toast({ kind: "error", title: "Check your verifiers", text: "Two verifier slots share the same PQ key. Each verifier needs their own." });
       return;
     }
     if (missing) {
@@ -191,7 +191,7 @@ function CreateForm() {
   };
 
   const lockedWei = lockedAmount(amount, reward);
-  const total = lockedWei === null ? "—" : formatUnits(lockedWei, 18);
+  const total = lockedWei === null ? "-" : formatUnits(lockedWei, 18);
 
   const input = "mt-1 w-full rounded-lg border border-ink/15 bg-white px-3 py-2 font-mono text-sm text-ink placeholder:text-gray focus:outline-none focus:ring-2 focus:ring-deep";
   const label = "font-mono text-[10px] uppercase tracking-[0.18em] text-gray";
@@ -355,11 +355,11 @@ function CreateForm() {
             <dl className="mt-4 space-y-2 border-t border-ink/10 pt-3 text-sm">
               <div className="flex justify-between gap-3">
                 <dt className="text-charcoal">Deadline</dt>
-                <dd className="text-right font-mono text-xs">{deadlineValid ? deadlineDate.toLocaleString() : "—"}</dd>
+                <dd className="text-right font-mono text-xs">{deadlineValid ? deadlineDate.toLocaleString() : "-"}</dd>
               </div>
               <div className="flex justify-between gap-3">
                 <dt className="text-charcoal">Claim window</dt>
-                <dd className="font-mono text-xs">{Number.isFinite(claimTimeoutSec) ? `${+(claimTimeoutSec / SECONDS_PER_HOUR).toFixed(2)} h` : "—"}</dd>
+                <dd className="font-mono text-xs">{Number.isFinite(claimTimeoutSec) ? `${+(claimTimeoutSec / SECONDS_PER_HOUR).toFixed(2)} h` : "-"}</dd>
               </div>
               <div className="flex justify-between gap-3">
                 <dt className="text-charcoal">Verifiers</dt>

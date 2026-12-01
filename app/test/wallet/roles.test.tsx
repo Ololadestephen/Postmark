@@ -55,7 +55,7 @@ describe("review link", () => {
   it("shows only to verifiers, with their index", () => {
     m.address = VERIFIERS[1];
     const { unmount } = view(<VerifierReviewLink id={7n} bounty={claimed} />);
-    expect(screen.getByRole("link", { name: /You're verifier #2 on this bounty — open the review tool/ })).toHaveAttribute("href", "/bounty/7/review");
+    expect(screen.getByRole("link", { name: /You're verifier #2 on this bounty: open the review tool/ })).toHaveAttribute("href", "/bounty/7/review");
     unmount();
     for (const a of [FUNDER, CLAIMANT, undefined]) {
       m.address = a;
@@ -86,7 +86,7 @@ describe("claimed note", () => {
     expect(text(FUNDER)).toMatch(/Claimed by 0x478F.*nothing for you to do unless the claim expires/);
   });
   it("tells a verifier to wait for the merge, and a visitor the generic text with the reopen hint", () => {
-    expect(text(VERIFIERS[0])).toMatch(/you'll review once the PR is merged/);
+    expect(text(VERIFIERS[0])).toMatch(/You'll review once the PR is merged/);
     expect(text(VERIFIERS[0])).not.toMatch(/Reopen/);
     expect(text(undefined)).toMatch(/waiting on verifier verdicts/);
     expect(text(undefined)).toMatch(/Reopen/);
@@ -185,7 +185,7 @@ describe("paid note", () => {
   it("links the claimant to the Dashboard", async () => {
     m.address = CLAIMANT;
     view(<PaidNote bounty={makeBounty({ state: 4, payee: CLAIMANT })} />);
-    expect(await screen.findByRole("link", { name: /withdraw from your Dashboard/ })).toHaveAttribute("href", "/me");
+    expect(await screen.findByRole("link", { name: /Withdraw from your Dashboard/ })).toHaveAttribute("href", "/me");
   });
   it("drops the withdraw link once the claimant has nothing left", async () => {
     m.address = CLAIMANT;

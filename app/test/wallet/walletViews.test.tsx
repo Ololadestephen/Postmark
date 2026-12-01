@@ -117,7 +117,7 @@ describe("MeInner", () => {
     m.pqcLive = false;
     withIndex([]);
     renderApp(<MeInner />);
-    expect(await screen.findByText(/withdrawals will revert/)).toBeInTheDocument();
+    expect(await screen.findByText(/Withdrawals will revert/)).toBeInTheDocument();
   });
 });
 
@@ -135,8 +135,8 @@ describe("CreateInner", () => {
     fill("https://github.com/owner/repo/issues/42", "https://github.com/acme/widgets/issues/7");
     expect(screen.queryByText(/Required/)).toBeNull();
 
-    fireEvent.blur(screen.getByPlaceholderText("Verifier 1 — 0x… or qor1…"));
-    expect(screen.getAllByText(/Required — three verifier addresses/).length).toBeGreaterThan(0);
+    fireEvent.blur(screen.getByPlaceholderText("Verifier 1: 0x… or qor1…"));
+    expect(screen.getAllByText(/Enter three verifier addresses/).length).toBeGreaterThan(0);
   });
 
   it("reveals every relevant error after a submit attempt on a pristine form", async () => {
@@ -145,7 +145,7 @@ describe("CreateInner", () => {
     expect(screen.queryByRole("alert")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /Create bounty/ }));
     expect(await screen.findByText("Enter a github.com issue or PR URL.")).toBeInTheDocument();
-    expect(screen.getByText(/Verifier 1: Required — three verifier addresses/)).toBeInTheDocument();
+    expect(screen.getByText(/Verifier 1: Enter three verifier addresses/)).toBeInTheDocument();
     expect(m.run).not.toHaveBeenCalled();
   });
 
@@ -193,7 +193,7 @@ describe("CreateInner", () => {
     m.livePqcKey.mockImplementation(async (a: string) => `0x${a.slice(2, 6)}` as `0x${string}`);
     renderApp(<CreateInner />);
     fill("https://github.com/owner/repo/issues/42", "https://github.com/postmark-e2e/sandbox/issues/1");
-    VERIFIERS.forEach((v, i) => fill(`Verifier ${i + 1} — 0x… or qor1…`, v));
+    VERIFIERS.forEach((v, i) => fill(`Verifier ${i + 1}: 0x… or qor1…`, v));
     fireEvent.click(await screen.findByRole("button", { name: /Create bounty/ }));
     await waitFor(() => expect(m.run).toHaveBeenCalled());
     const call = m.run.mock.calls[0]![0];
@@ -206,7 +206,7 @@ describe("CreateInner", () => {
     m.livePqcKey.mockResolvedValue("0xsame");
     renderApp(<CreateInner />);
     fill("https://github.com/owner/repo/issues/42", "https://github.com/postmark-e2e/sandbox/issues/1");
-    VERIFIERS.forEach((v, i) => fill(`Verifier ${i + 1} — 0x… or qor1…`, v));
+    VERIFIERS.forEach((v, i) => fill(`Verifier ${i + 1}: 0x… or qor1…`, v));
     fireEvent.click(await screen.findByRole("button", { name: /Create bounty/ }));
     await waitFor(() => expect(m.toast).toHaveBeenCalledWith(
       expect.objectContaining({ text: expect.stringMatching(/share the same PQ key/) })));
@@ -217,7 +217,7 @@ describe("CreateInner", () => {
     m.livePqcKey.mockResolvedValueOnce("0xaa").mockResolvedValueOnce(null).mockResolvedValueOnce("0xcc");
     renderApp(<CreateInner />);
     fill("https://github.com/owner/repo/issues/42", "https://github.com/postmark-e2e/sandbox/issues/1");
-    VERIFIERS.forEach((v, i) => fill(`Verifier ${i + 1} — 0x… or qor1…`, v));
+    VERIFIERS.forEach((v, i) => fill(`Verifier ${i + 1}: 0x… or qor1…`, v));
     fireEvent.click(await screen.findByRole("button", { name: /Create bounty/ }));
     await waitFor(() => expect(m.toast).toHaveBeenCalledWith(
       expect.objectContaining({ text: expect.stringMatching(/no live ML-DSA-87 key/) })));

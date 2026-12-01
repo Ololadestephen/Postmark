@@ -24,11 +24,11 @@ function Note({ id, bounty, meta }: { id?: bigint | undefined; bounty: Bounty; m
       <p className="mt-2 text-sm text-gray">
         {role === "claimant" ? (
           info.pending ? "Loading the issue brief…"
-          : info.error ? "Couldn't read the issue brief — reload to see your instructions."
+          : info.error ? "Couldn't read the issue brief: reload to see your instructions."
           : human ? (
             humanTasksEnabled()
-              ? <>Your claim is stamped on chain. Post <code className="font-mono text-ink">postmark-submission v1 url=…</code> on the issue before the claim expires{task.type === "testing" ? " — put the report below the line in the same comment" : ""}.</>
-              : "Human-judged task — post your submission on the issue; the verifiers review it."
+              ? <>Your claim is stamped on chain. Post <code className="font-mono text-ink">postmark-submission v1 url=…</code> on the issue before the claim expires{task.type === "testing" ? ": put the report below the line in the same comment" : ""}.</>
+              : "Human-judged task: post your submission on the issue; the verifiers review it."
           )
           : task ? (
             task.type === "onchain-call"
@@ -40,10 +40,10 @@ function Note({ id, bounty, meta }: { id?: bigint | undefined; bounty: Bounty; m
         ) : role === "funder" ? (
           <>Claimed by <span className="font-mono text-ink">{shortAddr(bounty.payee)}</span>. The verifiers check once the claimant's {info.pending || info.error ? "work lands" : human ? "submission lands" : task ? "proof transaction lands" : "PR is merged"}; nothing for you to do unless the claim expires.</>
         ) : role === "verifier" ? (
-          human ? "Claimed — you'll review the claimant's submission."
-            : task ? "Claimed — you'll review once the proof transaction is posted."
-            : info.pending || info.error ? "Claimed — you'll review once the work is posted."
-            : "Claimed — you'll review once the PR is merged."
+          human ? "Claimed. You'll review the claimant's submission."
+            : task ? "Claimed. You'll review once the proof transaction is posted."
+            : info.pending || info.error ? "Claimed. You'll review once the work is posted."
+            : "Claimed. You'll review once the PR is merged."
         ) : (
           "This bounty is claimed and waiting on verifier verdicts."
         )}

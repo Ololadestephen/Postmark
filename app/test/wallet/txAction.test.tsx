@@ -114,7 +114,7 @@ describe("useTxAction", () => {
     m.writeContractAsync.mockRejectedValue(new Error("User rejected the request."));
     const { result } = renderHook(() => useTxAction(), { wrapper });
     await act(() => result.current.run(req));
-    expect(result.current.state).toMatchObject({ phase: "ready", error: expect.stringMatching(/nothing was sent/) });
+    expect(result.current.state).toMatchObject({ phase: "ready", error: expect.stringMatching(/Nothing was sent/) });
   });
 
   it("reports on-chain reverts and unconfirmed transactions", async () => {

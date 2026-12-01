@@ -85,7 +85,7 @@ function BountyTable({ rows }: { rows: Row[] }) {
             <td className="px-4 py-3 text-right font-mono"><Qor wei={total(bounty)} /></td>
             <td className="px-4 py-3 font-mono text-xs text-charcoal"><Countdown to={bounty.deadline} /></td>
             <td className="relative z-10 px-4 py-3 font-mono text-xs">
-              {isZeroAddress(bounty.payee) ? <span className="text-gray">—</span> : <AddressLink address={bounty.payee} />}
+              {isZeroAddress(bounty.payee) ? <span className="text-gray">-</span> : <AddressLink address={bounty.payee} />}
             </td>
           </tr>
         ))}
@@ -187,7 +187,7 @@ export default function Explore() {
           {error && <ErrorState message={explainError(error)} onRetry={() => { void index.refetch(); void bounties.refetch(); }} />}
           {!loading && !error && rows.length === 0 && (
             <EmptyState title={ids && ids.length > 0 ? "Nothing matches those filters." : "No bounties yet."}>
-              <p>The first stamp hasn't landed — payouts are test QOR, no monetary value.</p>
+              <p>The first stamp hasn't landed. Payouts are test QOR, no monetary value.</p>
               <Link to="/create" className="mt-4 inline-block rounded-lg bg-deep px-5 py-2.5 text-sm font-medium text-paper hover:brightness-110">
                 Fund a bounty
               </Link>

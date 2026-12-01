@@ -124,7 +124,7 @@ export function ReadinessChecklist({ neededWei, title = "Before you fund", compa
         <li key={r.id} className="flex items-start gap-2.5">
           <span className="mt-0.5">{ICON[r.status]}</span>
           <div className="min-w-0 grow">
-            <p className="text-sm font-medium leading-tight">{r.label} <span className="sr-only">— {STATUS_TEXT[r.status]}</span></p>
+            <p className="text-sm font-medium leading-tight">{r.label} <span className="sr-only">: {STATUS_TEXT[r.status]}</span></p>
             {r.status === "todo" && r.hint && <p className="mt-0.5 text-xs text-charcoal">{r.hint}</p>}
             {r.status === "todo" && r.help === "accounts" && <AccountFix />}
             {r.status === "todo" && r.help === "window" && (

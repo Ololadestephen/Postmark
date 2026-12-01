@@ -57,7 +57,7 @@ export function useVerdictBuilder(args: {
           }));
           return;
         }
-        if (!prCheck) throw new Error("Run the PR check first — its fields build the evidence hash.");
+        if (!prCheck) throw new Error("Run the PR check first: its fields build the evidence hash.");
         const mergedAt = mergedAtSeconds(prCheck.pr);
         const basis = payEvidenceHashOf(prCheck.repo, prCheck.number,
           prCheck.pr.merge_commit_sha ?? "", mergedAt, prCheck.pr.user.login);

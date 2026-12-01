@@ -58,7 +58,7 @@ export function verifierFieldError(
   raw: string, index: number, all: string[], funder?: string,
 ): string | undefined {
   const v = raw.trim();
-  if (!v) return "Required — three verifier addresses.";
+  if (!v) return "Enter three verifier addresses.";
   let evm: `0x${string}`;
   try { evm = v.startsWith("0x") ? v as `0x${string}` : qorToEvm(v); }
   catch { return "Not a valid 0x or qor1 address."; }
@@ -67,7 +67,7 @@ export function verifierFieldError(
   if (sameAddress(evm, funder)) return "Equals the funder.";
   if (all.some((o, j) => j !== index && o.trim()
     && sameAddress(normalizeVerifier(o), evm))) {
-    return "Duplicated — verifier addresses must differ.";
+    return "Verifier addresses must differ.";
   }
   return undefined;
 }

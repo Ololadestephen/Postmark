@@ -48,7 +48,7 @@ export function useVerdictBundle(id: bigint, bounty: Bounty, phase: number, buil
   const importBundle = async () => {
     setImportErr(null);
     try {
-      if (!built) throw new Error("Build a decision first — imports must match this exact verdict.");
+      if (!built) throw new Error("Build a decision first: imports must match this exact verdict.");
       const b = parseBundle(importText);
       if (b.escrow.toLowerCase() !== ESCROW_ADDRESS.toLowerCase()) throw new Error("bundle targets a different escrow");
       if (b.message !== built.message) throw new Error("bundle signs different message bytes");

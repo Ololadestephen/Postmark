@@ -70,7 +70,7 @@ function Credits() {
       {gated > 0n && (
         <p className="mt-3 text-xs text-paper/70">
           Payee-gated credit withdraws only while your ML-DSA-87 key is live.
-          {pqc.data && !pqc.data.live && " Yours is not registered — withdrawals will revert."}
+          {pqc.data && !pqc.data.live && " Yours is not registered. Withdrawals will revert."}
         </p>
       )}
       <TxStatusPanel state={tx.state} onRetry={tx.retry} />
@@ -153,7 +153,7 @@ function MyClaims() {
   return (
     <BountyList skeleton="h-28"
       pick={(b, me) => sameAddress(b.payee, me)}
-      empty="No claims yet — claim a bounty from its page."
+      empty="No claims yet: claim a bounty from its page."
       aside={({ bounty }) => {
         const active = bounty.state === 1 && bounty.claimExpiresAt > nowSec();
         return (

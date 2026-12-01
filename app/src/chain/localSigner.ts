@@ -49,12 +49,12 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
       },
     });
   } catch {
-    throw new SignerError(0, "Local signer not reachable — is `npm run signer -- serve` running?");
+    throw new SignerError(0, "Local signer not reachable. Is `npm run signer -- serve` running?");
   }
   const body = await res.json().catch(() => ({})) as { error?: string };
   if (!res.ok) {
     if (res.status === 401) {
-      throw new SignerError(401, "Pairing code rejected — paste the code shown in the signer terminal.");
+      throw new SignerError(401, "Pairing code rejected. Paste the code shown in the signer terminal.");
     }
     throw new SignerError(res.status, body.error ?? `signer error ${res.status}`);
   }

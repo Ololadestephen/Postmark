@@ -36,7 +36,7 @@ function DisputePanelBody({ id, bounty, meta }: { id: bigint; bounty: Bounty; me
         c.escrow === ESCROW_ADDRESS.toLowerCase() && c.bountyId === Number(id)
         && c.githubLogin === login.trim().toLowerCase());
       if (hits.length === 0) {
-        setScanErr(`No dispute line from @${login.trim() || "?"} on this item yet — post it, then rescan.`);
+        setScanErr(`No dispute line from @${login.trim() || "?"} on this item yet: post it, then rescan.`);
         return;
       }
       const c = hits[0]!;
@@ -73,7 +73,7 @@ function DisputePanelBody({ id, bounty, meta }: { id: bigint; bounty: Bounty; me
       <div className="mt-2 flex items-start gap-2">
         <code className="grow break-all rounded-lg border border-ink/10 bg-paper p-3 font-mono text-xs text-ink">{line}</code>
         <button type="button"
-          onClick={() => { void navigator.clipboard.writeText(line); toast({ kind: "success", title: "Copied", text: "Dispute line copied — post it as a GitHub comment." }); }}
+          onClick={() => { void navigator.clipboard.writeText(line); toast({ kind: "success", title: "Copied", text: "Dispute line copied: post it as a GitHub comment." }); }}
           className="shrink-0 rounded-lg border border-ink/15 px-3 py-2 text-xs text-gray hover:bg-ink/5">copy</button>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -82,7 +82,7 @@ function DisputePanelBody({ id, bounty, meta }: { id: bigint; bounty: Bounty; me
           className="w-52 rounded-lg border border-ink/10 bg-paper px-3 py-2 font-mono text-xs text-ink" />
         <button type="button" onClick={() => void scan()} disabled={scanning || !login.trim()}
           className="rounded-lg border border-orange/60 px-4 py-2 text-sm text-orange hover:bg-orange/10 disabled:opacity-40">
-          {scanning ? "Scanning…" : "I've posted it — find my comment"}
+          {scanning ? "Scanning…" : "I've posted it: find my comment"}
         </button>
       </div>
       {scanErr && <p role="alert" className="mt-2 text-sm text-orange">{scanErr}</p>}

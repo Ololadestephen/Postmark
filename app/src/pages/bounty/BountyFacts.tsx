@@ -15,7 +15,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 
 function initialVerdictLabel(b: Bounty) {
   if (b.initialOutcome === 0 && !isZeroHash(b.pendingVerdictHash)) return "PAY";
-  return b.initialOutcome === 1 ? "REFUND" : "—";
+  return b.initialOutcome === 1 ? "REFUND" : "-";
 }
 
 export function BountyFacts({ bounty: b }: { bounty: Bounty }) {

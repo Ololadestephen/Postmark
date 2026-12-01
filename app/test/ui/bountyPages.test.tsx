@@ -146,7 +146,7 @@ describe("BountyDetail by state", () => {
     requestWallet();
     setRoute(makeBounty({ state: 3, payee: CLAIMANT, disputer: FUNDER }));
     renderApp(<BountyDetail />);
-    expect(screen.getByText("payout frozen — disputed")).toBeInTheDocument();
+    expect(screen.getByText("payout frozen: disputed")).toBeInTheDocument();
     expect(await screen.findByText("verifier review link")).toBeInTheDocument();
   });
 
