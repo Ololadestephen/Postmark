@@ -49,7 +49,7 @@ export function isUserRejection(err: unknown): boolean {
   return typeof cur === "string" && WALLET_REJECTION.test(cur);
 }
 
-export const QOREX_MAINNET_TITLE = "QoreX is on mainnet";
+export const QOREX_MAINNET_TITLE = "QoreX is on mainnet – tap the version number 7 times";
 export const QOREX_MAINNET_TEXT =
   "Switch QoreX to testnet: unlock it, tap the version number at the bottom 7 times, then choose Switch to testnet (diana). Then try again.";
 const WRONG_NETWORK = /does not match the active network|qorechain-vladi|^QoreX is on mainnet/i;
